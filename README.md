@@ -1,2 +1,2 @@
 # kulturflow
-Szatmár Banda eseményeit rögzítő és megjelenítő webes applikáció
+Szatmár Banda fellépéseit és eseményeit rögzítő és megjelenítő webes applikáció
