@@ -41,3 +41,12 @@ A rendszer két, egymástól szigorúan elválasztott jogosultsági szintet keze
 
 FR-01 — Hitelesítés és RBAC jogosultságkezelés:
 A rendszer azonosítja a bejelentkezett felhasználó szerepkörét (ADMIN vagy USER). Pénzügyi adatokat (gázsi, útiköltség) kizárólag ADMIN jogosultsággal lehet lekérdezni és módosítani; USER szerepkör esetén ezek a mezők nem jelennek meg, a védett végpontok elérése pedig tiltott.
+
+FR-02 — Fellépések és idősávok kezelése:
+Az ADMIN új fellépést rögzíthet a következő kötelező adatokkal: esemény neve, helyszín, dátum, beállás kezdete, koncertkezdés, várható befejezés, státusz (Tervezett / Lekötött / Lemondva), valamint opcionális gázsi összeg.
+
+FR-03 — Dupla foglalás automatikus tiltása (Ütközésvizsgálat):
+Új fellépés létrehozásakor vagy meglévő időpont módosításakor a rendszer ellenőrzi a meglévő (Tervezett és Lekötött státuszú) eseményeket. Nem rögzíthető olyan fellépés, amely:
+Ugyanarra a helyszínre esik egy már létező foglalással átfedő idősávban; vagy
+A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
+(A Lemondva státuszú események nem okoznak ütközést.)
