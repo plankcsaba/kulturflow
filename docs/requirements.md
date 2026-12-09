@@ -68,3 +68,6 @@ A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
   A kritikus üzleti logika (ütközésvizsgálat, feltételek validálása, tagok ráérésének ellenőrzése, RBAC adatszűrés) rétegzetten, adatbázistól és külső hálózattól függetlenül implementálandó, hogy az egységtesztek mock/stub repository-kkal **5 másodpercen belül** lefussanak.
 - **NFR-04 — Fájlfeltöltési korlátok:**
   A technikai riderek és stage planek feltöltésekor a rendszer legfeljebb **20 MB** fájlméretet és kizárólag **`PDF`, `PNG`, `JPG/JPEG`** formátumokat fogad el; az ennél nagyobb vagy nem támogatott fájlokat `400 Bad Request` válasszal elutasítja.
+
+NFR-05 — Reprodukálható konténerizált futtatás:
+A teljes backend alkalmazás és a hozzá tartozó adatbázis egyetlen docker compose up -d --build paranccsal, manuális előtelepítések nélkül elindítható legyen.
