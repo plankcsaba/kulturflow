@@ -1,5 +1,3 @@
-
-```markdown
 # KultúrFlow — Zenekari Fellépés- és Eseménynaptár Rendszer
 
 A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapatprojektje (1–7. heti mérföldkövek, leadás: december 19.). Célja, hogy egy zenekar tagjai, technikusai és menedzsmentje számára egyetlen zárt, szerepkör-alapú felületen biztosítsa a fellépések időpontjainak, helyszíneinek, technikai feltételeinek és a tagok ráéréseinek kezelését, megakadályozva a dupla foglalásokat.
@@ -25,50 +23,26 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 
 ---
 
-## Csapat és felelősségi területek (1–7. hét)
+## Csapat és munkamegosztás (1–7. hét)
 
-| Szerepkör | Csapattag | Fő felelősségi terület |
+A projektben minden csapattagnak van egy **koordinációs felelősségi területe**, ugyanakkor az agilis munkamenetnek megfelelően **mindannyian részt veszünk a tervezésben (`docs/`), az üzleti logika megvalósításában (`src/`), az egységtesztek írásában (`tests/unit/`) és a kölcsönös Code Review folyamatokban is.**
+
+| Csapattag | Koordinációs szerepkör | Saját felelősségi szelet (tervezés + kód + teszt) |
 | :--- | :--- | :--- |
-| **Backend & Infrastructure Lead** | `[Csapattárs Neve 1]` | Repó & Kanban alapok, adatmodell (ERD), REST API szerződés, backend üzleti logika (dupla foglalás tiltása, feltételek, RBAC), Docker/Compose környezet |
-| **Frontend & Documentation Lead** | `[Csapattárs Neve 2]` | Követelmények (`requirements.md`), User Story-k, UI/UX User Flow & Wireframe, tervezési dokumentációk karbantartása |
-| **QA, Testing & Architecture Lead** | `[Csapattárs Neve 3]` | NFR-ek, C4 architektúra, szekvenciadiagram & ADR-001, izolált egységtesztek (Unit tesztek) és PR/Code Review felügyelet |
+| **`[Csapattag 1]`** | **Repo, Infra & Backend Koordinátor** | Repó/Kanban alapok, adatmodell (ERD) és API szerződés, **helyszín- és időpont-ütközésvizsgálat** üzleti logika + unit tesztek, Docker/Compose környezet |
+| **`[Csapattag 2]`** | **Követelmények & UI/UX Koordinátor** | `requirements.md` és User Story-k, UI/UX User Flow & Wireframe tervek, **tagok ráérése (Availability)** üzleti logika + unit tesztek |
+| **`[Csapattag 3]`** | **Architektúra, QA & Review Koordinátor** | `drivers.md`, C4 és Sequence diagramok, `ADR-001`, **fellépési feltételek és RBAC gázsi-szűrés** üzleti logika + unit tesztek, PR/Review felügyelet |
 
-### 1–3. Hét (Tervezés és architektúra alapok)
+### Munkamegosztás fázisonként
 
-* **`[Csapattárs Neve 1]` (Backend & Infrastructure Lead):**
-  * Repository inicializálása, alap mappastruktúra (`src/`, `tests/`, `docs/`) és `.gitignore` konfiguráció beállítása.
-  * GitHub Project Board (Kanban tábla) létrehozása (`Backlog`, `In Progress`, `Review`, `Done` oszlopokkal).
-  * Az 1. heti kezdeti Issue-k és az alap dokumentációk (`README.md`, `docs/team-working-agreement.md`) rögzítése.
-* **`[Csapattárs Neve 2]` (Frontend & Documentation Lead):**
-  * A 2. heti követelmények (`docs/requirements.md`) és User Story-k kidolgozása Given-When-Then elfogadási feltételekkel.
-  * Az In-Scope / Out-of-Scope határok lefektetése (rögzítve, hogy teljes webes frontend nem készül kódban, a felületet a wireframe/mockup tervek képviselik).
-* **`[Csapattárs Neve 3]` (QA, Testing & Architecture Lead):**
-  * A nem-funkcionális követelmények (NFR-ek) és a 4 architecture driver (`docs/architecture/drivers.md`) meghatározása.
-  * A 3. heti C4 architektúradokumentáció (`docs/architecture/`), kontextus-/konténerdiagramok, szekvenciadiagram (új fellépés ütközésvizsgálata) és az `ADR-001` (Moduláris Monolit döntés) kidolgozása.
-
-### 4. Hét (Részletes tervezés: Adatmodell, API és UI/UX)
-
-* **`[Csapattárs Neve 1]` (Backend & Infrastructure Lead):**
-  * A fő User Story-khoz tartozó adatok és üzleti szabályok (`Event`, `Venue`, `Condition`, `Availability`, `User` entitások, státuszátmenetek, ütközési kényszerek) meghatározása.
-  * Az Entity-Relationship Diagram (`docs/design/erd.mmd` + `erd.png`) és a REST API szerződés (`docs/design/api-contract.md`) kidolgozása.
-* **`[Csapattárs Neve 2]` (Frontend & Documentation Lead):**
-  * A UI/UX User Flow (felhasználói útvonal) lépésről lépésre történő leírása és folyamatábrája (beleértve a dupla foglalás miatti hibás/validációs ágat is).
-  * A fő képernyők vizuális felülettervének (Wireframe / Mockup) elkészítése és verziókövetése (`docs/design/ui-design.md` + képfájlok): közös fellépésnaptár, új időpont és feltételek rögzítése, tagok szabadnap-jelölése.
-* **`[Csapattárs Neve 3]` (QA, Testing & Architecture Lead):**
-  * A `docs/design/` mappastruktúra ellenőrzése, valamint az üzleti szabályok és API státuszkódok (`201 Created`, `403 Forbidden`, `409 Conflict`) validálása az egységtesztek előkészítéséhez.
-  * A tervezési dokumentumokra érkező Pull Requestek és Code Review folyamatok felügyelete.
-
-### 5–7. Hét (Implementáció, Konténerizáció és Egységtesztek)
-
-* **`[Csapattárs Neve 1]` (Backend & Infrastructure Lead):**
-  * A kritikus üzleti logika (helyszín- és idősáv-ütközés tiltása, fellépési feltételek ellenőrzése, tagok ráérésének vizsgálata, RBAC gázsi-adatszűrés) implementálása.
-  * A 6. heti `Dockerfile`, `docker-compose.yml` és `.env.example` kialakítása a reprodukálható futtatáshoz.
-* **`[Csapattárs Neve 2]` (Frontend & Documentation Lead):**
-  * A wireframe-ek és a tervezési dokumentációk véglegesítése, naprakészen tartása a repóban.
-  * Részvétel a Pull Requestek keresztbe review-zásában.
-* **`[Csapattárs Neve 3]` (QA, Testing & Architecture Lead):**
-  * A 7. heti izolált egységtesztek (`tests/unit/`) megírása adatbázis és külső hálózat nélkül (mock/stub repository használatával), happy path és edge case forgatókönyvekkel.
-  * A Pull Request és Code Review folyamatok felügyelete a védési követelményeknek megfelelően.
+* **1–4. hét (Tervezés és dokumentáció — mindenki `docs/` ágon dolgozik):**
+   * **`[Csapattag 1]`:** Repó struktúra, Kanban tábla, `team-working-agreement.md`, valamint az adatmodell (`erd.mmd` / `data-model.md`) és `api-contract.md`.
+   * **`[Csapattag 2]`:** Követelményspecifikáció (`requirements.md`), *Given-When-Then* elfogadási feltételek, valamint a User Flow és Wireframe tervek (`ui-design.md`).
+   * **`[Csapattag 3]`:** `drivers.md`, C4 System Context és Container diagramok, ütközésvizsgálati Sequence diagram és az `ADR-001` döntési rekord.
+* **5–7. hét (Implementáció, Docker és Unit tesztek — mindenki ír kódot és tesztet is):**
+   * **`[Csapattag 1]`:** Dupla foglalás tiltása (helyszín- és idősáv-ütközés) üzleti logika + izolált unit tesztek, valamint a `Dockerfile`, `docker-compose.yml` és `.env.example`.
+   * **`[Csapattag 2]`:** Zenekari tagok ráérésének (szabadnapok) ellenőrzése üzleti logika + izolált unit tesztek, valamint a dokumentációk naprakészen tartása.
+   * **`[Csapattag 3]`:** Fellépési feltételek validálása és az RBAC pénzügyi adatszűrés (`ADMIN` vs. `USER`) üzleti logika + izolált unit tesztek, valamint a PR merge-ek ellenőrzése.
 
 ---
 
@@ -143,8 +117,6 @@ mvn test
 ## Fejlesztési folyamat (Git Workflow)
 
 * Közvetlenül a `main` ágra pusholni **tilos** (az 1–4. hétben csak tervezési dokumentumok készülnek, alkalmazáskód az 5. héttől kerül a repóba).
-* Minden feladat egy névre szóló GitHub Issue-ból indul, saját feature branchen (pl. `feature/6-fellepes-utkozesvizsgalat`).
+* Minden feladat egy névre szóló GitHub Issue-ból indul, saját feature branchen (pl. `feature/6-utkozesvizsgalat`).
 * A munka befejezésekor **Pull Requestet** kell nyitni a `main` ág felé (`Closes #<issue-szám>` hivatkozással).
 * Merge előtt legalább egy másik csapattag **Code Review** jóváhagyása (`Approve`) kötelező.
-
-```
