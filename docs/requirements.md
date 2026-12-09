@@ -39,4 +39,5 @@ A rendszer két, egymástól szigorúan elválasztott jogosultsági szintet keze
 
 ## 4. Funkcionális követelmények (FR)
 
-
+FR-01 — Hitelesítés és RBAC jogosultságkezelés:
+A rendszer azonosítja a bejelentkezett felhasználó szerepkörét (ADMIN vagy USER). Pénzügyi adatokat (gázsi, útiköltség) kizárólag ADMIN jogosultsággal lehet lekérdezni és módosítani; USER szerepkör esetén ezek a mezők nem jelennek meg, a védett végpontok elérése pedig tiltott.
