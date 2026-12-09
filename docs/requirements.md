@@ -88,3 +88,18 @@ A teljes backend alkalmazás és a hozzá tartozó adatbázis egyetlen docker co
 - **Given** a korábbi `2026-12-18` `18:00–22:00` esemény státusza *Lemondva*,
 - **When** az `ADMIN` új fellépést rögzít erre a helyszínre és idősávra,
 - **Then** a rendszer engedélyezi a mentést és `201 Created` válasszal létrehozza az új fellépést.
+
+### US-02: Pénzügyi adatok elrejtése `USER` szerepkör elől *(Issue #2, #4, #6, #8)*
+
+- **Mint** zenekarvezető (`ADMIN`),
+- **szeretném**, ha a fellépésekhez tartozó gázsi és útiköltség adatok csak számomra lennének elérhetők,
+- **hogy** a zenekari tagok és technikusok (`USER`) csak a szakmai és menetrendi adatokat lássák.
+
+**Elfogadási feltételek (Acceptance Criteria):**
+
+- **Given** egy `USER` szerepkörű zenekari tag van bejelentkezve,
+- **When** lekérdezi a fellépések listáját vagy egy konkrét fellépés részleteit (`GET /api/events`),
+- **Then** a válasz `200 OK` státusszal tartalmazza a dátumot, helyszínt, idősávokat és technikai feltételeket, de **nem tartalmazza** a gázsi és útiköltség mezőket.
+- **Given** egy `USER` szerepkörű felhasználó van bejelentkezve,
+- **When** közvetlenül a pénzügyi végpontot hívja meg vagy fellépést próbál módosítani (`POST/PATCH/DELETE /api/events`),
+- **Then** a rendszer `403 Forbidden` válasszal megtagadja a műveletet.
