@@ -71,3 +71,20 @@ A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
 
 NFR-05 — Reprodukálható konténerizált futtatás:
 A teljes backend alkalmazás és a hozzá tartozó adatbázis egyetlen docker compose up -d --build paranccsal, manuális előtelepítések nélkül elindítható legyen.
+
+## 6. User Story-k és Elfogadási Feltételek (Given-When-Then)
+
+### US-01: Dupla foglalás megakadályozása ugyanarra a helyszínre vagy időpontra *(Issue #6, #8)*
+
+- **Mint** zenekarvezető (`ADMIN`),
+- **szeretném**, ha a rendszer automatikusan megakadályozná az átfedő idősávú fellépések rögzítését ugyanarra a helyszínre vagy időpontra,
+- **hogy** elkerüljük a dupla lekötéseket és a szervezési hibákat.
+
+**Elfogadási feltételek (Acceptance Criteria):**
+
+- **Given** már létezik egy *Lekötött* fellépés `2026-12-18` napon `18:00–22:00` idősávban a *Mátészalkai Művelődési Központ* helyszínen,
+- **When** az `ADMIN` új fellépést próbál rögzíteni `2026-12-18` napon `20:00–23:00` idősávban ugyanarra a helyszínre (vagy a zenekar számára átfedő időpontban),
+- **Then** a rendszer elutasítja a mentést `409 Conflict` státuszkóddal, és hibaüzenetben jelzi az ütköző eseményt.
+- **Given** a korábbi `2026-12-18` `18:00–22:00` esemény státusza *Lemondva*,
+- **When** az `ADMIN` új fellépést rögzít erre a helyszínre és idősávra,
+- **Then** a rendszer engedélyezi a mentést és `201 Created` válasszal létrehozza az új fellépést.
