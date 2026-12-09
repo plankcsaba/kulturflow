@@ -50,3 +50,9 @@ FR-03 — Dupla foglalás automatikus tiltása (Ütközésvizsgálat):
 Ugyanarra a helyszínre esik egy már létező foglalással átfedő idősávban; vagy
 A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
 (A Lemondva státuszú események nem okoznak ütközést.)
+
+- **FR-04 — Fellépési feltételek és technikai rider kezelése:**
+  Minden fellépéshez kötelezően teljesítendő technikai/szervezési feltételek rendelhetők (pl. hangtechnika/PA, színpadméret, áramellátás, ellátás, parkolás) `Függőben` vagy `Teljesítve` állapottal, valamint csatolható hozzájuk technikai rider / stage plan dokumentum.
+
+- **FR-05 — Tagok ráérésének (Availability) kezelése:**
+  Minden felhasználó (`USER` és `ADMIN`) megjelölheti a naptárban azokat a dátumokat, amelyeken nem érhető el. Fellépés rögzítésekor a rendszer ellenőrzi a tagok ráérését, és jelzi (vagy blokkolja a véglegesítést), ha az adott napon valamelyik beosztott tag nem elérhető.
