@@ -1,1 +1,42 @@
+# Követelményspecifikáció — KultúrFlow (Zenekari Fellépés- és Eseménynaptár Rendszer)
+
+## 1. Bevezetés és projektcél
+
+A **KultúrFlow** egy zárt, szerepkör-alapú zenekari fellépés- és eseménynaptár rendszer. Célja, hogy egyetlen felületen kezelje a zenekar fellépéseinek időpontjait, helyszíneit, technikai és szervezési feltételeit, valamint a tagok ráéréseit, miközben automatikusan megakadályozza a dupla foglalásokat és elválasztja a pénzügyi adatokat a technikai információktól.
+
+---
+
+## 2. Szerepkörök (Stakeholderek)
+
+A rendszer két, egymástól szigorúan elválasztott jogosultsági szintet kezel:
+
+| Szerepkör | Megnevezés | Fő feladatok és jogosultságok | Korlátozások |
+| --- | --- | --- | --- |
+| **`ADMIN`** | Zenekarvezető / Menedzser | Fellépések létrehozása, módosítása, státuszváltása és törlése; helyszínek és kötelező fellépési feltételek rögzítése; technikai riderek feltöltése; tagok beosztása; pénzügyi adatok (gázsi, útiköltség) rögzítése és megtekintése. | Nem rögzíthet átfedő idősávú fellépést ugyanarra a helyszínre vagy időpontra. |
+| **`USER`** | Zenekari tag / Technikus | Közös fellépési naptár, menetrend (beállás, soundcheck, koncertkezdés, befejezés), helyszíni feltételek és technikai riderek megtekintése/letöltése; saját nem elérhető napok (szabadnapok) rögzítése és módosítása. | **Nem látja** a pénzügyi adatokat (gázsi, költségtérítés), és **nem hozhat létre / nem módosíthat** fellépéseket vagy feltételeket (`403 Forbidden`). |
+
+---
+
+## 3. Terjedelem (In-Scope és Out-of-Scope)
+### In-Scope (A félév során elkészülő elemek)
+
+- **Szerepkör-alapú hozzáférés-vezérlés (RBAC):** Szerveroldali jogosultságellenőrzés `ADMIN` és `USER` szerepkörökre, a pénzügyi adatok szűrésével.
+- **Fellépésnaptár és időpontkezelés:** Fellépések rögzítése pontos dátummal, idősávokkal (`érkezés/beállás`, `soundcheck`, `koncertkezdés`, `befejezés`) és státusszal (*Tervezett*, *Lekötött*, *Lemondva*).
+- **Dupla foglalás tiltása (Ütközésvizsgálat):** Automatikus ellenőrzés új fellépés létrehozásakor és módosításakor (helyszín-ütközés és zenekari időpont-ütközés kizárása).
+- **Fellépési feltételek és rider kezelés:** Helyszíni/technikai feltételek (PA/hangtechnika, színpadméret, áramellátás, parkolás, ellátás) rögzítése, teljesülésük követése (*Teljesítve / Függőben*), valamint technikai rider fájlok (PDF/kép) csatolása.
+- **Tagok ráérése (Availability):** A zenészek és technikusok előre rögzíthetik nem elérhető napjaikat, amit a rendszer ellenőriz a fellépések szervezésekor.
+- **Backend üzleti logika, REST API és Konténerizáció:** Moduláris monolit felépítésű backend üzleti logika, `Dockerfile` + `docker-compose.yml` alapú futtatás és adatbázistól független, izolált egységtesztek.
+- **UI/UX tervezés:** Lépésről lépésre kidolgozott User Flow és vizuális Wireframe/Mockup tervek (`docs/design/`).
+
+### Out-of-Scope (A félév során NEM készül el)
+
+- **Kódban implementált, kattintható webes frontend:** Teljes kliensoldali webalkalmazás nem készül kódban; a felhasználói felületet és a használati folyamatokat a `docs/design/ui-design.md` dokumentumban szereplő Wireframe/Mockup tervek reprezentálják.
+- **Külső naptárszinkronizáció:** Google Calendar, Apple Calendar vagy iCal kétirányú szinkronizáció.
+- **Számlázás és online fizetés:** Automatikus számlakiállítás (pl. Billingo/Számlázz.hu integráció) vagy bankkártyás fizetés.
+- **Értesítési rendszer:** E-mail, SMS vagy push értesítések küldése.
+
+---
+
+## 4. Funkcionális követelmények (FR)
+
 
