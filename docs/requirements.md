@@ -2,7 +2,7 @@
 
 ## 1. Bevezetés és projektcél
 
-A **KultúrFlow** egy zárt, szerepkör-alapú zenekari fellépés- és eseménynaptár rendszer. Célja, hogy egyetlen felületen kezelje a zenekar fellépéseinek időpontjait, helyszíneit, technikai és szervezési feltételeit, valamint a tagok ráéréseit, miközben automatikusan megakadályozza a dupla foglalásokat és elválasztja a pénzügyi adatokat a technikai információktól.
+A **KultúrFlow** egy zárt, szerepkör-alapú zenekari fellépés- és eseménynaptár rendszer. Célja, hogy egyetlen felületen kezelje a zenekar fellépéseinek időpontjait, helyszíneit, technikai és szervezési feltételeit, miközben automatikusan megakadályozza a dupla foglalásokat és elválasztja a pénzügyi adatokat a technikai információktól.
 
 ---
 
@@ -12,8 +12,8 @@ A rendszer két, egymástól szigorúan elválasztott jogosultsági szintet keze
 
 | Szerepkör | Megnevezés | Fő feladatok és jogosultságok | Korlátozások |
 | --- | --- | --- | --- |
-| **`ADMIN`** | Zenekarvezető / Menedzser | Fellépések létrehozása, módosítása, státuszváltása és törlése; helyszínek és kötelező fellépési feltételek rögzítése; technikai riderek feltöltése; tagok beosztása; pénzügyi adatok (gázsi, útiköltség) rögzítése és megtekintése. | Nem rögzíthet átfedő idősávú fellépést ugyanarra a helyszínre vagy időpontra. |
-| **`USER`** | Zenekari tag / Technikus | Közös fellépési naptár, menetrend (beállás, soundcheck, koncertkezdés, befejezés), helyszíni feltételek és technikai riderek megtekintése/letöltése; saját nem elérhető napok (szabadnapok) rögzítése és módosítása. | **Nem látja** a pénzügyi adatokat (gázsi, költségtérítés), és **nem hozhat létre / nem módosíthat** fellépéseket vagy feltételeket (`403 Forbidden`). |
+| **`ADMIN`** | Zenekarvezető / Menedzser | Fellépések létrehozása, módosítása, státuszváltása és törlése; helyszínek és kötelező fellépési feltételek rögzítése; technikai riderek feltöltése; pénzügyi adatok (gázsi, útiköltség) rögzítése és megtekintése. | Nem rögzíthet átfedő idősávú fellépést ugyanarra a helyszínre vagy időpontra. |
+| **`USER`** | Zenekari tag / Technikus | Közös fellépési naptár, menetrend (beállás, soundcheck, koncertkezdés, befejezés), helyszíni feltételek és technikai riderek megtekintése/letöltése; | **Nem látja** a pénzügyi adatokat (gázsi, költségtérítés), és **nem hozhat létre / nem módosíthat** fellépéseket vagy feltételeket (`403 Forbidden`). |
 
 ---
 
@@ -24,7 +24,6 @@ A rendszer két, egymástól szigorúan elválasztott jogosultsági szintet keze
 - **Fellépésnaptár és időpontkezelés:** Fellépések rögzítése pontos dátummal, idősávokkal (`érkezés/beállás`, `soundcheck`, `koncertkezdés`, `befejezés`) és státusszal (*Tervezett*, *Lekötött*, *Lemondva*).
 - **Dupla foglalás tiltása (Ütközésvizsgálat):** Automatikus ellenőrzés új fellépés létrehozásakor és módosításakor (helyszín-ütközés és zenekari időpont-ütközés kizárása).
 - **Fellépési feltételek és rider kezelés:** Helyszíni/technikai feltételek (PA/hangtechnika, színpadméret, áramellátás, parkolás, ellátás) rögzítése, teljesülésük követése (*Teljesítve / Függőben*), valamint technikai rider fájlok (PDF/kép) csatolása.
-- **Tagok ráérése (Availability):** A zenészek és technikusok előre rögzíthetik nem elérhető napjaikat, amit a rendszer ellenőriz a fellépések szervezésekor.
 - **Backend üzleti logika, REST API és Konténerizáció:** Moduláris monolit felépítésű backend üzleti logika, `Dockerfile` + `docker-compose.yml` alapú futtatás és adatbázistól független, izolált egységtesztek.
 - **UI/UX tervezés:** Lépésről lépésre kidolgozott User Flow és vizuális Wireframe/Mockup tervek (`docs/design/`).
 
@@ -34,18 +33,19 @@ A rendszer két, egymástól szigorúan elválasztott jogosultsági szintet keze
 - **Külső naptárszinkronizáció:** Google Calendar, Apple Calendar vagy iCal kétirányú szinkronizáció.
 - **Számlázás és online fizetés:** Automatikus számlakiállítás (pl. Billingo/Számlázz.hu integráció) vagy bankkártyás fizetés.
 - **Értesítési rendszer:** E-mail, SMS vagy push értesítések küldése.
+- **Tagok egyéni ráérés- és szabadság-nyilvántartása**
 
 ---
 
 ## 4. Funkcionális követelmények (FR)
 
-FR-01 — Hitelesítés és RBAC jogosultságkezelés:
+**FR-01 — Hitelesítés és RBAC jogosultságkezelés:**
 A rendszer azonosítja a bejelentkezett felhasználó szerepkörét (ADMIN vagy USER). Pénzügyi adatokat (gázsi, útiköltség) kizárólag ADMIN jogosultsággal lehet lekérdezni és módosítani; USER szerepkör esetén ezek a mezők nem jelennek meg, a védett végpontok elérése pedig tiltott.
 
-FR-02 — Fellépések és idősávok kezelése:
+**FR-02 — Fellépések és idősávok kezelése:**
 Az ADMIN új fellépést rögzíthet a következő kötelező adatokkal: esemény neve, helyszín, dátum, beállás kezdete, koncertkezdés, várható befejezés, státusz (Tervezett / Lekötött / Lemondva), valamint opcionális gázsi összeg.
 
-FR-03 — Dupla foglalás automatikus tiltása (Ütközésvizsgálat):
+**FR-03 — Dupla foglalás automatikus tiltása (Ütközésvizsgálat):**
 Új fellépés létrehozásakor vagy meglévő időpont módosításakor a rendszer ellenőrzi a meglévő (Tervezett és Lekötött státuszú) eseményeket. Nem rögzíthető olyan fellépés, amely:
 Ugyanarra a helyszínre esik egy már létező foglalással átfedő idősávban; vagy
 A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
@@ -54,8 +54,6 @@ A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
 - **FR-04 — Fellépési feltételek és technikai rider kezelése:**
   Minden fellépéshez kötelezően teljesítendő technikai/szervezési feltételek rendelhetők (pl. hangtechnika/PA, színpadméret, áramellátás, ellátás, parkolás) `Függőben` vagy `Teljesítve` állapottal, valamint csatolható hozzájuk technikai rider / stage plan dokumentum.
 
-- **FR-05 — Tagok ráérésének (Availability) kezelése:**
-  Minden felhasználó (`USER` és `ADMIN`) megjelölheti a naptárban azokat a dátumokat, amelyeken nem érhető el. Fellépés rögzítésekor a rendszer ellenőrzi a tagok ráérését, és jelzi (vagy blokkolja a véglegesítést), ha az adott napon valamelyik beosztott tag nem elérhető.
 
 ## 5. Nem-funkcionális követelmények (NFR)
 
@@ -65,11 +63,11 @@ A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
   Az üzleti logika azonos helyszín vagy zenekari időpont átfedése esetén **minden esetben `409 Conflict`** hibával utasítja el a mentést, megakadályozva az inkonzisztens naptárállapot létrejöttét.
 
 - **NFR-03 — Izolált tesztelhetőség:**
-  A kritikus üzleti logika (ütközésvizsgálat, feltételek validálása, tagok ráérésének ellenőrzése, RBAC adatszűrés) rétegzetten, adatbázistól és külső hálózattól függetlenül implementálandó, hogy az egységtesztek mock/stub repository-kkal **5 másodpercen belül** lefussanak.
+  A kritikus üzleti logika (ütközésvizsgálat, feltételek validálása, RBAC adatszűrés) rétegzetten, adatbázistól és külső hálózattól függetlenül implementálandó, hogy az egységtesztek mock/stub repository-kkal **5 másodpercen belül** lefussanak.
 - **NFR-04 — Fájlfeltöltési korlátok:**
   A technikai riderek és stage planek feltöltésekor a rendszer legfeljebb **20 MB** fájlméretet és kizárólag **`PDF`, `PNG`, `JPG/JPEG`** formátumokat fogad el; az ennél nagyobb vagy nem támogatott fájlokat `400 Bad Request` válasszal elutasítja.
 
-NFR-05 — Reprodukálható konténerizált futtatás:
+- **NFR-05 — Reprodukálható konténerizált futtatás:**
 A teljes backend alkalmazás és a hozzá tartozó adatbázis egyetlen docker compose up -d --build paranccsal, manuális előtelepítések nélkül elindítható legyen.
 
 ## 6. User Story-k és Elfogadási Feltételek (Given-When-Then)

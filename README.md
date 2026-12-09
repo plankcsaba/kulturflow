@@ -1,6 +1,6 @@
 # KultúrFlow — Zenekari Fellépés- és Eseménynaptár Rendszer
 
-A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapatprojektje (1–7. heti mérföldkövek, leadás: december 19.). Célja, hogy egy zenekar tagjai, technikusai és menedzsmentje számára egyetlen zárt, szerepkör-alapú felületen biztosítsa a fellépések időpontjainak, helyszíneinek, technikai feltételeinek és a tagok ráéréseinek kezelését, megakadályozva a dupla foglalásokat.
+A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapatprojektje (1–7. heti mérföldkövek, leadás határideje: december 19.). Célja, hogy egy zenekar tagjai, technikusai és menedzsmentje számára egyetlen zárt, szerepkör-alapú felületen biztosítsa a fellépések időpontjainak, helyszíneinek és technikai feltételeinek kezelését, miközben automatikusan megakadályozza a dupla foglalásokat és elválasztja a pénzügyi adatokat a szakmai információktól.
 
 ---
 
@@ -16,63 +16,69 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 
 ## Alapfunkciók (MVP Scope)
 
-1. **RBAC Jogosultságkezelés:** `ADMIN` (zenekarvezető / menedzser) és `USER` (zenekari tag / technikus) szerepkörök elkülönítése; a pénzügyi adatok (gázsi, útiköltség) elrejtése `USER` szerepkör elől (`403 Forbidden`).
-2. **Fellépésnaptár és Időpontkezelés (Dupla foglalás tiltása):** Események rögzítése pontos idősávokkal (érkezés/beállás, soundcheck, koncertkezdés, befejezés) és státuszokkal (*Tervezett / Lekötött / Lemondva*), automatikus ütközésvizsgálattal — ugyanarra a helyszínre és átfedő idősávra nem rögzíthető újabb fellépés (`409 Conflict`).
-3. **Fellépési Feltételek és Rider Kezelés:** Kötelező helyszíni és technikai feltételek (hangtechnika/PA, színpadméret, áramellátás, parkolás, ellátás, technikai rider státusza) rögzítése és teljesülésük ellenőrzése.
-4. **Tagok Ráérése (Availability):** A zenészek és technikusok előre megjelölhetik a nem elérhető napjaikat a naptárban, amit a rendszer ellenőriz új fellépés szervezésekor.
+1. **RBAC Jogosultságkezelés és Pénzügyi Adatszűrés:** `ADMIN` (zenekarvezető / menedzser) és `USER` (zenekari tag / technikus) szerepkörök elkülönítése; a pénzügyi adatok (gázsi, útiköltség) szerveroldali elrejtése `USER` szerepkör elől (`403 Forbidden`).
+2. **Fellépésnaptár és Kettős Ütközésvizsgálat (Dupla foglalás tiltása):** Események rögzítése pontos idősávokkal (érkezés/beállás, soundcheck, koncertkezdés, befejezés) és státuszokkal (*Tervezett / Lekötött / Lemondva*), automatikus ütközésvizsgálattal — ugyanarra a helyszínre és átfedő idősávra nem rögzíthető újabb fellépés (`409 Conflict`).
+3. **Fellépési Feltételek és Technikai Rider Kezelés:** Kötelező helyszíni és technikai feltételek (PA/hangtechnika, színpadméret, áramellátás, parkolás, ellátás) rögzítése és ellenőrzése státuszváltáskor, valamint technikai riderek / stage planek (max. 20 MB `PDF`, `PNG`, `JPG/JPEG`) csatolása (`400 Bad Request` validációval).
 
 ---
 
-## Csapat és munkamegosztás (1–7. hét)
+## Csapat és munkamegosztás
 
-A projektben minden csapattagnak van egy **koordinációs felelősségi területe**, ugyanakkor az agilis munkamenetnek megfelelően **mindannyian részt veszünk a tervezésben (`docs/`), az üzleti logika megvalósításában (`src/`), az egységtesztek írásában (`tests/unit/`) és a kölcsönös Code Review folyamatokban is.**
+* **Csapattagok:** Gyöngyösi Renáta, Plánk Csaba, Bartha Krisztián
 
-| Csapattag | Koordinációs szerepkör | Saját felelősségi szelet (tervezés + kód + teszt) |
-| :--- | :--- | :--- |
-| **`[Csapattag 1]`** | **Repo, Infra & Backend Koordinátor** | Repó/Kanban alapok, adatmodell (ERD) és API szerződés, **helyszín- és időpont-ütközésvizsgálat** üzleti logika + unit tesztek, Docker/Compose környezet |
-| **`[Csapattag 2]`** | **Követelmények & UI/UX Koordinátor** | `requirements.md` és User Story-k, UI/UX User Flow & Wireframe tervek, **tagok ráérése (Availability)** üzleti logika + unit tesztek |
-| **`[Csapattag 3]`** | **Architektúra, QA & Review Koordinátor** | `drivers.md`, C4 és Sequence diagramok, `ADR-001`, **fellépési feltételek és RBAC gázsi-szűrés** üzleti logika + unit tesztek, PR/Review felügyelet |
+A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`), az üzleti logika implementálásában (`src/`), az izolált egységtesztek írásában (`tests/unit/`) és a kölcsönös Pull Request review-kban. Az egyes munkarészek kidolgozása az alábbi felosztás szerint történik:
 
-### Munkamegosztás fázisonként
-
-* **1–4. hét (Tervezés és dokumentáció — mindenki `docs/` ágon dolgozik):**
-   * **`[Csapattag 1]`:** Repó struktúra, Kanban tábla, `team-working-agreement.md`, valamint az adatmodell (`erd.mmd` / `data-model.md`) és `api-contract.md`.
-   * **`[Csapattag 2]`:** Követelményspecifikáció (`requirements.md`), *Given-When-Then* elfogadási feltételek, valamint a User Flow és Wireframe tervek (`ui-design.md`).
-   * **`[Csapattag 3]`:** `drivers.md`, C4 System Context és Container diagramok, ütközésvizsgálati Sequence diagram és az `ADR-001` döntési rekord.
-* **5–7. hét (Implementáció, Docker és Unit tesztek — mindenki ír kódot és tesztet is):**
-   * **`[Csapattag 1]`:** Dupla foglalás tiltása (helyszín- és idősáv-ütközés) üzleti logika + izolált unit tesztek, valamint a `Dockerfile`, `docker-compose.yml` és `.env.example`.
-   * **`[Csapattag 2]`:** Zenekari tagok ráérésének (szabadnapok) ellenőrzése üzleti logika + izolált unit tesztek, valamint a dokumentációk naprakészen tartása.
-   * **`[Csapattag 3]`:** Fellépési feltételek validálása és az RBAC pénzügyi adatszűrés (`ADMIN` vs. `USER`) üzleti logika + izolált unit tesztek, valamint a PR merge-ek ellenőrzése.
+| Munkarész / Dokumentum | Fázis | Felelős(ök) |
+| :--- | :---: | :--- |
+| `README.md` szerkesztése és karbantartása | 1–7. hét | Bartha Krisztián |
+| Repó alapok, Kanban tábla és `team-working-agreement.md` | 1. hét | Gyöngyösi Renáta |
+| Követelményspecifikáció (`requirements.md`) és User Story-k | 2. hét | Plánk Csaba, Gyöngyösi Renáta, Bartha Krisztián |
+| Architektúra (`drivers.md`, C4 és Sequence diagramok, `ADR-001`) | 3. hét | `[Név / Nevek]` |
+| Adatmodell (`data-model.md`, `erd.mmd/.png`) és `api-contract.md` | 4. hét | `[Név / Nevek]` |
+| UI/UX tervek (`ui-design.md`, User Flow és Wireframe képek) | 4. hét | `[Név / Nevek]` |
+| Üzleti logika: Dupla foglalás tiltása (helyszín- és időpont-ütközés) | 5. hét | `[Név / Nevek]` |
+| Üzleti logika: Fellépési feltételek és technikai rider validálása | 5. hét | `[Név / Nevek]` |
+| Üzleti logika: RBAC jogosultságkezelés és gázsi-adatszűrés | 5. hét | `[Név / Nevek]` |
+| Konténerizáció (`Dockerfile`, `docker-compose.yml`, `.env.example`) | 6. hét | `[Név / Nevek]` |
+| Izolált egységtesztek (`tests/unit/`) és kölcsönös Code Review | 5–7. hét | `Minden csapattag` |
 
 ---
 
-## Repó struktúra
+## Repó felépítése
 
 ```text
 KulturFlow/
 ├── docs/
-│   ├── architecture/
-│   │   ├── adr/
-│   │   │   └── 0001-modular-monolith.md
-│   │   ├── drivers.md
-│   │   └── ... (C4 és szekvenciadiagramok: .mmd + .png)
-│   ├── design/
-│   │   ├── api-contract.md
-│   │   ├── data-model.md
-│   │   ├── erd.mmd / erd.png
-│   │   └── ui-design.md
+│   ├── team-working-agreement.md
 │   ├── requirements.md
-│   └── team-working-agreement.md
-├── src/                      # Alkalmazás forráskódja és üzleti logikája
-├── tests/
-│   └── unit/                 # Izolált egységtesztek
-├── .env.example              # Környezeti változók sablonja
-├── .gitignore
+│   ├── architecture/
+│   │   ├── adr/0001-modular-monolith.md
+│   │   ├── drivers.md
+│   │   └── diagramok (.mmd + .png)
+│   └── design/
+│       ├── data-model.md
+│       ├── erd.mmd / erd.png
+│       ├── api-contract.md
+│       └── ui-design.md + wireframes/
+├── src/
+├── tests/unit/
 ├── Dockerfile
 ├── docker-compose.yml
+├── .env.example
+├── .gitignore
 ├── LICENSE
 └── README.md
 ```
+
+| Fázis | Mappa / Fájl | Tartalom |
+| :--- | :--- | :--- |
+| **1. hét** | `README.md`, `LICENSE`, `.gitignore`, `docs/team-working-agreement.md` | Repó alapok, titkok tiltása, csapat- és PR-szabályzat (`#1`) |
+| **2. hét** | `docs/requirements.md` | `ADMIN`/`USER` szerepkörök, In/Out scope, FR-01–04, NFR-01–05, US-01–03 (`#2`) |
+| **3. hét** | `docs/architecture/` | 4 driver, C4 Context & Container, Sequence diagram, `ADR-001` (`#3`) |
+| **4. hét** | `docs/design/` | Adatmodell + ERD, REST API szerződés, User Flow + Wireframe-ek (`#4`, `#5`) |
+| **5. hét** | `src/` | Üzleti logika: ütközésvizsgálat, feltételek/rider validáció, RBAC gázsi-szűrés (`#6`) |
+| **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás adatbázissal (`#7`) |
+| **7. hét** | `tests/unit/` | DB- és hálózatfüggetlen izolált egységtesztek (`#8`) |
 
 ---
 
@@ -104,7 +110,7 @@ KulturFlow/
 
 ## Egységtesztek futtatása
 
-A kritikus üzleti logikát (helyszín- és időpont-ütközés tiltása, fellépési feltételek ellenőrzése, zenekari tagok ráérése, RBAC gázsi-adatszűrés) ellenőrző izolált egységtesztek adatbázis és külső hálózat nélkül futtathatók az alábbi paranccsal:
+A kritikus üzleti logikát (helyszín- és időpont-ütközés tiltása, fellépési feltételek és rider validáció, RBAC gázsi-adatszűrés) ellenőrző izolált egységtesztek adatbázis és külső hálózat nélkül futtathatók az alábbi paranccsal:
 
 ```bash
 # [Hagyd meg csak a saját stack parancsát, pl.:]
