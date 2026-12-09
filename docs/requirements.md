@@ -103,3 +103,15 @@ A teljes backend alkalmazás és a hozzá tartozó adatbázis egyetlen docker co
 - **Given** egy `USER` szerepkörű felhasználó van bejelentkezve,
 - **When** közvetlenül a pénzügyi végpontot hívja meg vagy fellépést próbál módosítani (`POST/PATCH/DELETE /api/events`),
 - **Then** a rendszer `403 Forbidden` válasszal megtagadja a műveletet.
+
+### US-03: Fellépési feltételek rögzítése és ellenőrzése *(Issue #4, #6, #8)*
+
+- **Mint** zenekarvezető (`ADMIN`),
+- **szeretném**, ha minden fellépéshez rögzíteni tudnám a kötelező technikai feltételeket és a technikai ridert,
+- **hogy** a koncert előtt egyértelműen látható legyen, minden feltétel teljesült-e.
+
+**Elfogadási feltételek (Acceptance Criteria):**
+
+- **Given** létezik egy *Tervezett* státuszú fellépés hiányzó/függőben lévő kötelező feltétellel (pl. `PA rendszer: Függőben`),
+- **When** az `ADMIN` *Lekötött* státuszra próbálja állítani az eseményt a kötelező feltételek teljesítése nélkül (vagy 20 MB-nál nagyobb ridert tölt fel),
+- **Then** a rendszer `400 Bad Request` válasszal figyelmeztet a hiányzó feltételre / érvénytelen fájlra.
