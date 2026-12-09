@@ -63,3 +63,8 @@ A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
   Minden végponton szerveroldali jogosultság-ellenőrzés fut. Amennyiben egy `USER` szerepkörű felhasználó `ADMIN`-hoz kötött műveletet (pl. fellépés létrehozása, törlése vagy pénzügyi adatok lekérése) kísérel meg, a rendszer **100%-os megbízhatósággal `403 Forbidden`** HTTP státuszkóddal utasítja el a kérést.
 - **NFR-02 — Adatkonzisztencia és ütközésmentesség:**
   Az üzleti logika azonos helyszín vagy zenekari időpont átfedése esetén **minden esetben `409 Conflict`** hibával utasítja el a mentést, megakadályozva az inkonzisztens naptárállapot létrejöttét.
+
+- **NFR-03 — Izolált tesztelhetőség:**
+  A kritikus üzleti logika (ütközésvizsgálat, feltételek validálása, tagok ráérésének ellenőrzése, RBAC adatszűrés) rétegzetten, adatbázistól és külső hálózattól függetlenül implementálandó, hogy az egységtesztek mock/stub repository-kkal **5 másodpercen belül** lefussanak.
+- **NFR-04 — Fájlfeltöltési korlátok:**
+  A technikai riderek és stage planek feltöltésekor a rendszer legfeljebb **20 MB** fájlméretet és kizárólag **`PDF`, `PNG`, `JPG/JPEG`** formátumokat fogad el; az ennél nagyobb vagy nem támogatott fájlokat `400 Bad Request` válasszal elutasítja.
