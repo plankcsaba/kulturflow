@@ -122,7 +122,7 @@ mvn test
 
 ## Fejlesztési folyamat (Git Workflow)
 
-* Közvetlenül a `main` ágra pusholni **tilos** (az 1–4. hétben csak tervezési dokumentumok készülnek, alkalmazáskód az 5. héttől kerül a repóba).
+* Közvetlenül a `main` ágra pusholni **tilos** (kivétel az 1–4. hétben, ahol csak tervezési dokumentumok készülnek, alkalmazáskód az 5. héttől csak saját feature branch-ről kerülnek a repóba).
 * Minden feladat egy névre szóló GitHub Issue-ból indul, saját feature branchen (pl. `feature/6-utkozesvizsgalat`).
 * A munka befejezésekor **Pull Requestet** kell nyitni a `main` ág felé (`Closes #<issue-szám>` hivatkozással).
 * Merge előtt legalább egy másik csapattag **Code Review** jóváhagyása (`Approve`) kötelező.
