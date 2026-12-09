@@ -56,3 +56,10 @@ A zenekar számára jelent időbeli átfedést egy másik fellépéssel.
 
 - **FR-05 — Tagok ráérésének (Availability) kezelése:**
   Minden felhasználó (`USER` és `ADMIN`) megjelölheti a naptárban azokat a dátumokat, amelyeken nem érhető el. Fellépés rögzítésekor a rendszer ellenőrzi a tagok ráérését, és jelzi (vagy blokkolja a véglegesítést), ha az adott napon valamelyik beosztott tag nem elérhető.
+
+## 5. Nem-funkcionális követelmények (NFR)
+
+- **NFR-01 — Szerveroldali RBAC védelem (Biztonság):**
+  Minden végponton szerveroldali jogosultság-ellenőrzés fut. Amennyiben egy `USER` szerepkörű felhasználó `ADMIN`-hoz kötött műveletet (pl. fellépés létrehozása, törlése vagy pénzügyi adatok lekérése) kísérel meg, a rendszer **100%-os megbízhatósággal `403 Forbidden`** HTTP státuszkóddal utasítja el a kérést.
+- **NFR-02 — Adatkonzisztencia és ütközésmentesség:**
+  Az üzleti logika azonos helyszín vagy zenekari időpont átfedése esetén **minden esetben `409 Conflict`** hibával utasítja el a mentést, megakadályozva az inkonzisztens naptárállapot létrejöttét.
