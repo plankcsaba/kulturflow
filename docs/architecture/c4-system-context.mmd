@@ -1,0 +1,12 @@
+C4Context
+    title System Context diagram — KultúrFlow
+
+    Person(admin, "Zenekarvezető / Menedzser (ADMIN)", "Fellépések, helyszínek, kötelező technikai feltételek, riderek és pénzügyi adatok kezelése.")
+    Person(user, "Zenekari tag / Technikus (USER)", "Közös fellépésnaptár, menetrend, helyszíni feltételek és technikai riderek megtekintése.")
+
+    System(kulturflow, "KultúrFlow Rendszer", "Zárt, szerepkör-alapú zenekari fellépés- és eseménynaptár rendszer automatikus ütközésvizsgálattal és pénzügyi adatszűréssel.")
+
+    Rel(admin, kulturflow, "Fellépések rögzítése/módosítása, feltételek és riderek feltöltése, gázsi kezelése", "REST API / JSON")
+    Rel(user, kulturflow, "Naptár, menetrend és technikai riderek lekérdezése (gázsi adatok nélkül)", "REST API / JSON")
+
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
