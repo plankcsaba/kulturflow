@@ -1,0 +1,20 @@
+C4Container
+    title Container diagram — KultúrFlow
+
+    Person(admin, "Zenekarvezető / Menedzser (ADMIN)", "Teljes körű esemény-, feltétel- és pénzügyi kezelés.")
+    Person(user, "Zenekari tag / Technikus (USER)", "Csak olvasható hozzáférés, pénzügyi adatok nélkül.")
+
+    System_Boundary(kulturflow_boundary, "KultúrFlow Rendszer") {
+        Container(client, "Tervezett Kliens Felület (UI/UX Wireframe)", "Web UI Terv / REST Kliens", "A felhasználói felületet és folyamatokat reprezentáló wireframe terv és REST API hívások.")
+        Container(backend, "KultúrFlow Backend Alkalmazás", "Moduláris Monolit (REST API)", "RBAC védelem és gázsi-szűrés (403), helyszín/idősáv ütközésvizsgálat (409), feltételek és rider validáció (400).")
+        ContainerDb(db, "Relációs Adatbázis", "SQL Adatbázis (Docker)", "Felhasználók, helyszínek, fellépések, idősávok, technikai feltételek és pénzügyi adatok tárolása.")
+        Container(storage, "Rider Fájltároló", "Docker Volume / Fájlrendszer", "Feltöltött technikai riderek és stage planek tárolása (max. 20 MB, PDF/PNG/JPG).")
+    }
+
+    Rel(admin, client, "Kezeli a fellépéseket és pénzügyeket", "HTTPS")
+    Rel(user, client, "Megtekinti a naptárt és ridereket", "HTTPS")
+    Rel(client, backend, "API kérések küldése", "REST / JSON")
+    Rel(backend, db, "Adatok olvasása és írása", "SQL")
+    Rel(backend, storage, "Rider fájlok mentése és letöltése", "Fájlműveletek")
+
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
