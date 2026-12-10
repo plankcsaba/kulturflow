@@ -6,11 +6,14 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 
 ## Projekt linkek
 
-* **GitHub Project Board (Kanban):** `[Ide illeszd be a Kanban tábla linkjét]`
+* **GitHub Project Board (Kanban):** 
+* **Csapatmunka szabályzat:** [`docs/Team-working agreement.md`](docs/Team-working%20agreement.md)
 * **Követelményspecifikáció:** [`docs/requirements.md`](docs/requirements.md)
-* **Architektúra dokumentáció & ADR:** [`docs/architecture/`](docs/architecture/)
-* **Adatmodell, API szerződés & UI/UX:** [`docs/design/`](docs/design/)
-* **Csapatmunka szabályzat:** [`docs/team-working-agreement.md`](docs/team-working-agreement.md)
+* **Architektúra driverek:** [`docs/architecture/drivers.md`](docs/architecture/drivers.md)
+* **Architektúra döntési rekord (ADR-001):** [`docs/architecture/adr/0001-modular-monolith.md`](docs/architecture/adr/0001-modular-monolith.md)
+* **C4 System Context diagram:** [`docs/architecture/c4-system-context.png`](docs/architecture/c4-system-context.png) ([`.mmd` forrás](docs/architecture/c4-system-context.mmd))
+* **C4 Container diagram:** [`docs/architecture/c4-container.png`](docs/architecture/c4-container.png) ([`.mmd` forrás](docs/architecture/c4-container.mmd))
+* **Ütközésvizsgálat Sequence diagram:** [`docs/architecture/sequence-collision.png`](docs/architecture/sequence-collision.png) ([`.
 
 ---
 
@@ -26,15 +29,16 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 
 * **Csapattagok:** Gyöngyösi Renáta, Plánk Csaba, Bartha Krisztián
 
-A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`), az üzleti logika implementálásában (`src/`), az izolált egységtesztek írásában (`tests/unit/`) és a kölcsönös Pull Request review-kban. Az egyes munkarészek kidolgozása az alábbi felosztás szerint történik:
+A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`), az üzleti logika implementálásában (`src/`), az izolált egységtesztek megírásában (`tests/unit/`) és a kölcsönös Code Review folyamatban.
 
 | Munkarész / Dokumentum | Fázis | Felelős(ök) |
-| :--- | :---: | :--- |
-| `README.md` szerkesztése és karbantartása | 1–7. hét | Bartha Krisztián |
-| Repó alapok, Kanban tábla és `team-working-agreement.md` | 1. hét | Gyöngyösi Renáta |
+| :--- | :--- | :--- |
+| `README.md` szerkesztése és karbantartása | Folyamatos | Bartha Krisztián |
+| Repó alapok, Kanban tábla és `Team-working agreement.md` | 1. hét | Gyöngyösi Renáta |
 | Követelményspecifikáció (`requirements.md`) és User Story-k | 2. hét | Plánk Csaba, Gyöngyösi Renáta, Bartha Krisztián |
-| Architektúra (`drivers.md`, C4 és Sequence diagramok, `ADR-001`) | 3. hét | `[Név / Nevek]` |
-| Adatmodell (`data-model.md`, `erd.mmd/.png`) és `api-contract.md` | 4. hét | `[Név / Nevek]` |
+| Architektúra driverek (`drivers.md`) és `ADR-001` | 3. hét | Plánk Csaba |
+| C4 System Context és Container diagramok (`.mmd`, `.png`) | 3. hét | Gyöngyösi Renáta |
+| Ütközésvizsgálat UML Sequence diagram (`.mmd`, `.png`) | 3. hét | Bartha Krisztián |
 | UI/UX tervek (`ui-design.md`, User Flow és Wireframe képek) | 4. hét | `[Név / Nevek]` |
 | Üzleti logika: Dupla foglalás tiltása (helyszín- és időpont-ütközés) | 5. hét | `[Név / Nevek]` |
 | Üzleti logika: Fellépési feltételek és technikai rider validálása | 5. hét | `[Név / Nevek]` |
@@ -49,12 +53,18 @@ A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`),
 ```text
 KulturFlow/
 ├── docs/
-│   ├── team-working-agreement.md
+│   ├── Team-working agreement.md
 │   ├── requirements.md
-│   ├── architecture/
-│   │   ├── adr/0001-modular-monolith.md
-│   │   ├── drivers.md
-│   │   └── diagramok (.mmd + .png)
+│   └── architecture/
+│       ├── adr/
+│       │   └── 0001-modular-monolith.md
+│       ├── drivers.md
+│       ├── c4-system-context.mmd
+│       ├── c4-system-context.png
+│       ├── c4-container.mmd
+│       ├── c4-container.png
+│       ├── sequence-collision.mmd
+│       └── sequence-collision.png
 │   └── design/
 │       ├── data-model.md
 │       ├── erd.mmd / erd.png
@@ -72,9 +82,9 @@ KulturFlow/
 
 | Fázis | Mappa / Fájl | Tartalom |
 | :--- | :--- | :--- |
-| **1. hét** | `README.md`, `LICENSE`, `.gitignore`, `docs/team-working-agreement.md` | Repó alapok, titkok tiltása, csapat- és PR-szabályzat (`#1`) |
-| **2. hét** | `docs/requirements.md` | `ADMIN`/`USER` szerepkörök, In/Out scope, FR-01–04, NFR-01–05, US-01–03 (`#2`) |
-| **3. hét** | `docs/architecture/` | 4 driver, C4 Context & Container, Sequence diagram, `ADR-001` (`#3`) |
+| **1. hét** | `README.md`, `docs/Team-working agreement.md` | Repó alapok, Kanban tábla, csapat- és PR-szabályzat (`#1`) | ✅ Kész |
+| **2. hét** | `docs/requirements.md` | `ADMIN`/`USER` szerepkörök, In/Out scope, FR-01–04, NFR-01–05, US-01–03 (`#2`) | ✅ Kész |
+| **3. hét** | `docs/architecture/` | 5 driver, C4 Context & Container, Sequence diagram, `ADR-001` (`#3`) | ✅ Kész |
 | **4. hét** | `docs/design/` | Adatmodell + ERD, REST API szerződés, User Flow + Wireframe-ek (`#4`, `#5`) |
 | **5. hét** | `src/` | Üzleti logika: ütközésvizsgálat, feltételek/rider validáció, RBAC gázsi-szűrés (`#6`) |
 | **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás adatbázissal (`#7`) |
