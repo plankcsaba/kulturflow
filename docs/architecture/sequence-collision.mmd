@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor Admin as Zenekarvezető (ADMIN)
+    participant Ctrl as EventController (API)
+    participant Svc as EventService (Üzleti logika)
+    participant Repo as EventRepository
+    participant DB as SQL Adatbázis
+
+    Admin->>Ctrl: POST /api/events (új fellépés adatai, szerepkör)
+    Ctrl->>Ctrl: Szerveroldali RBAC ellenőrzés (ADMIN?)
+
+    alt Szerepkör nem ADMIN (pl. USER)
+        Ctrl-->>Admin: 403 Forbidden (Nincs jogosultság a művelethez)
+    else Szerepkör ADMIN
+        Ctrl->>Svc: createEvent(eventDto)
+        Svc->>Repo: findActiveOverlappingEvents(date, arrivalTime, endTime, venueId)
+        Repo->>DB: SELECT * FROM events WHERE status != 'LEMONDVA' AND ...
+        DB-->>Repo: Aktív események listája
+        Repo-->>Svc: List<Event>
+        Svc->>Svc: Helyszín- és zenekari idősáv-ütközés vizsgálata
+
+        alt Van időbeli átfedés ugyanazon a helyszínen vagy a zenekarnál
+            Svc-->>Ctrl: ConflictException (Ütköző fellépés)
+            Ctrl-->>Admin: 409 Conflict (Dupla foglalás tiltva + ütköző esemény)
+        else Nincs ütközés
+            Svc->>Repo: save(newEvent)
+            Repo->>DB: INSERT INTO events (...)
+            DB-->>Repo: Mentett rekord (ID)
+            Repo-->>Svc: SavedEvent
+            Svc-->>Ctrl: EventResponseDto
+            Ctrl-->>Admin: 201 Created (Fellépés sikeresen rögzítve)
+        end
+    end
