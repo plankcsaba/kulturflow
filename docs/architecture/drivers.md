@@ -1,6 +1,6 @@
 # Architecture Drivers — KultúrFlow
 
-Ez a dokumentum rögzíti azokat a kulcsfontosságú minőségi és technikai hajtóerőket (*Architecture Drivers*), amelyek közvetlenül meghatározzák a **KultúrFlow** backend rendszerének szerkezetét, rétegzését és technológiai döntéseit. Minden driver közvetlenül visszavezethető a `docs/requirements.md` dokumentumban rögzített funkcionális és nem-funkcionális követelményekre.
+Ez a dokumentum rögzíti azokat a kulcsfontosságú minőségi és technikai hajtóerőket (*Architecture Drivers*), amelyek közvetlenül meghatározzák a **KultúrFlow** backend rendszerének szerkezetét, rétegzését és technológiai döntéseit. Minden driver közvetlenül visszavezethető a `../requirements.md` dokumentumban rögzített funkcionális és nem-funkcionális követelményekre.
 
 ---
 
