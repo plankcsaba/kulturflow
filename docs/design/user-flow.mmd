@@ -1,0 +1,15 @@
+flowchart TD
+    A[Bejelentkezes / Szerepkor azonositas] --> B{Szerepkor?}
+    B -->|USER - Zenekari tag| C[Naptar nezet - Csak olvasas]
+    C --> D[Fellepes reszletei - Gazsi mezok rejtve]
+    B -->|ADMIN - Zenekarvezeto| E[Admin Naptar nezet - Teljes hozzaferes]
+    E --> F[Fellepes reszletei - Gazsi es utikoltseg lathato]
+    E --> G[Uj fellepes rogzitese urlap]
+    G --> H{Idosav / Helyszin utkozes?}
+    H -->|Igen - 409 Conflict| I[Hibauzenet: Utkozo fellepes megjelolese]
+    I --> G
+    H -->|Nem - 201 Created| J[Fellepes mentve TERVEZETT statusszal]
+    J --> K[Feltetelek pipalasa es Rider feltoltese max 20 MB]
+    K --> L{Minden kotelezo feltetel teljesult?}
+    L -->|Nem - 400 Bad Request| M[Figyelmeztetes: Hianyzo feltetelek]
+    L -->|Igen - 200 OK| N[Statusz atallitasa LEKOTOTT allapotra]
