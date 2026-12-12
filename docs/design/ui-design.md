@@ -26,7 +26,7 @@ Ez a dokumentum rögzíti a **KultúrFlow** felhasználói felületének képern
 * **Fő tartalmi terület (Kártyás eseménylista):**
     * Kártya fejléc: Dátum, rendezvény címe, helyszín (város + terem), és színes státuszjelvény (`TERVEZETT` – sárga, `LEKOTOTT` – zöld, `LEMONDVA` – szürke).
     * Kártya törzs: Időrendi sáv (`16:00 Érkezés` | `17:00 Soundcheck` | `19:00 Koncert` | `21:30 Vége`).
-    * Pénzügyi sáv *(kizárólag `ADMIN` nézetben)*: `Gázsi: 350 000 Ft | Útiköltség: 45 000 Ft`.
+    * Pénzügyi sáv *(kizárólag `ADMIN` nézetben)*: `Gázsi: 350 000 Ft | Útiköltség: 50 000 Ft`.
     * Kártya lábléc: `Részletek megnyitása` gomb.
 
 ---
