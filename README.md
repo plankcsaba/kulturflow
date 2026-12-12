@@ -6,14 +6,18 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 
 ## Projekt linkek
 
-* **GitHub Project Board (Kanban):** 
+* **GitHub Project Board (Kanban):** https://github.com/users/plankcsaba/projects/4
 * **Csapatmunka szabályzat:** [`docs/Team-working agreement.md`](docs/Team-working%20agreement.md)
 * **Követelményspecifikáció:** [`docs/requirements.md`](docs/requirements.md)
 * **Architektúra driverek:** [`docs/architecture/drivers.md`](docs/architecture/drivers.md)
 * **Architektúra döntési rekord (ADR-001):** [`docs/architecture/adr/0001-modular-monolith.md`](docs/architecture/adr/0001-modular-monolith.md)
 * **C4 System Context diagram:** [`docs/architecture/c4-system-context.png`](docs/architecture/c4-system-context.png) ([`.mmd` forrás](docs/architecture/c4-system-context.mmd))
 * **C4 Container diagram:** [`docs/architecture/c4-container.png`](docs/architecture/c4-container.png) ([`.mmd` forrás](docs/architecture/c4-container.mmd))
-* **Ütközésvizsgálat Sequence diagram:** [`docs/architecture/sequence-collision.png`](docs/architecture/sequence-collision.png) ([`.
+* **Ütközésvizsgálat Sequence diagram:** [`docs/architecture/sequence-collision.png`](docs/architecture/sequence-collision.png) ([`.mmd` forrás](docs/architecture/sequence-collision.mmd))
+* **Relációs adatmodell:** [`docs/design/data-model.md`](docs/design/data-model.md)
+* **Entitás-kapcsolati diagram (ERD):** [`docs/design/erd.png`](docs/design/erd.png) ([`.mmd` forrás](docs/design/erd.mmd))
+* **REST API szerződés:** [`docs/design/api-contract.md`](docs/design/api-contract.md)
+* **UI/UX User Flow és Wireframe tervek:** [`docs/design/ui-design.md`](docs/design/ui-design.md) ([User Flow diagram](docs/design/user-flow.png) / [`.mmd` forrás](docs/design/user-flow.mmd))
 
 ---
 
@@ -39,100 +43,51 @@ A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`),
 | Architektúra driverek (`drivers.md`) és `ADR-001` | 3. hét | Plánk Csaba |
 | C4 System Context és Container diagramok (`.mmd`, `.png`) | 3. hét | Gyöngyösi Renáta |
 | Ütközésvizsgálat UML Sequence diagram (`.mmd`, `.png`) | 3. hét | Bartha Krisztián |
-| UI/UX tervek (`ui-design.md`, User Flow és Wireframe képek) | 4. hét | `[Név / Nevek]` |
-| Üzleti logika: Dupla foglalás tiltása (helyszín- és időpont-ütközés) | 5. hét | `[Név / Nevek]` |
-| Üzleti logika: Fellépési feltételek és technikai rider validálása | 5. hét | `[Név / Nevek]` |
-| Üzleti logika: RBAC jogosultságkezelés és gázsi-adatszűrés | 5. hét | `[Név / Nevek]` |
-| Konténerizáció (`Dockerfile`, `docker-compose.yml`, `.env.example`) | 6. hét | `[Név / Nevek]` |
-| Izolált egységtesztek (`tests/unit/`) és kölcsönös Code Review | 5–7. hét | `Minden csapattag` |
+| Relációs adatmodell (`data-model.md`) és ERD (`.mmd`, `.png`) | 4. hét | Gyöngyösi Renáta |
+| REST API szerződés (`api-contract.md`) | 4. hét | Plánk Csaba |
+| UI/UX tervek (`ui-design.md`, User Flow és Wireframe képek) | 4. hét | Bartha Krisztián |
 
 ---
 
 ## Repó felépítése
 
 ```text
-KulturFlow/
+kulturflow/
 ├── docs/
 │   ├── Team-working agreement.md
 │   ├── requirements.md
-│   └── architecture/
-│       ├── adr/
-│       │   └── 0001-modular-monolith.md
-│       ├── drivers.md
-│       ├── c4-system-context.mmd
-│       ├── c4-system-context.png
-│       ├── c4-container.mmd
-│       ├── c4-container.png
-│       ├── sequence-collision.mmd
-│       └── sequence-collision.png
+│   ├── architecture/
+│   │   ├── adr/
+│   │   │   └── 0001-modular-monolith.md
+│   │   ├── drivers.md
+│   │   ├── c4-system-context.mmd
+│   │   ├── c4-system-context.png
+│   │   ├── c4-container.mmd
+│   │   ├── c4-container.png
+│   │   ├── sequence-collision.mmd
+│   │   └── sequence-collision.png
 │   └── design/
 │       ├── data-model.md
-│       ├── erd.mmd / erd.png
+│       ├── erd.mmd
+│       ├── erd.png
 │       ├── api-contract.md
-│       └── ui-design.md + wireframes/
-├── src/
-├── tests/unit/
-├── Dockerfile
-├── docker-compose.yml
-├── .env.example
-├── .gitignore
-├── LICENSE
+│       ├── ui-design.md
+│       ├── user-flow.mmd
+│       └── user-flow.png
 └── README.md
 ```
 
-| Fázis | Mappa / Fájl | Tartalom |
-| :--- | :--- | :--- |
+## Elkészült mérföldkövek
+
+| Fázis | Mappa / Fájl | Tartalom | Státusz |
+| :--- | :--- | :--- | :---: |
 | **1. hét** | `README.md`, `docs/Team-working agreement.md` | Repó alapok, Kanban tábla, csapat- és PR-szabályzat (`#1`) | ✅ Kész |
 | **2. hét** | `docs/requirements.md` | `ADMIN`/`USER` szerepkörök, In/Out scope, FR-01–04, NFR-01–05, US-01–03 (`#2`) | ✅ Kész |
 | **3. hét** | `docs/architecture/` | 5 driver, C4 Context & Container, Sequence diagram, `ADR-001` (`#3`) | ✅ Kész |
-| **4. hét** | `docs/design/` | Adatmodell + ERD, REST API szerződés, User Flow + Wireframe-ek (`#4`, `#5`) |
-| **5. hét** | `src/` | Üzleti logika: ütközésvizsgálat, feltételek/rider validáció, RBAC gázsi-szűrés (`#6`) |
-| **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás adatbázissal (`#7`) |
-| **7. hét** | `tests/unit/` | DB- és hálózatfüggetlen izolált egységtesztek (`#8`) |
-
----
-
-## Telepítés és indítás (Docker Compose)
-
-1. **Klónozd a repót:**
-   ```bash
-   git clone <repository-url>
-   cd KulturFlow
-   ```
-
-2. **Készítsd el a környezeti változókat tartalmazó `.env` fájlt a sablonból:**
-   ```bash
-   cp .env.example .env
-   ```
-   *(Szükség esetén módosítsd az adatbázis hitelesítő adatait a lokális `.env` fájlban.)*
-
-3. **Indítsd el a rendszert egyetlen paranccsal:**
-   ```bash
-   docker compose up -d --build
-   ```
-
-4. **Leállítás:**
-   ```bash
-   docker compose down
-   ```
-
----
-
-## Egységtesztek futtatása
-
-A kritikus üzleti logikát (helyszín- és időpont-ütközés tiltása, fellépési feltételek és rider validáció, RBAC gázsi-adatszűrés) ellenőrző izolált egységtesztek adatbázis és külső hálózat nélkül futtathatók az alábbi paranccsal:
-
-```bash
-# [Hagyd meg csak a saját stack parancsát, pl.:]
-mvn test
-# vagy: ./gradlew test | npm test | pytest
-```
+| **4. hét** | `docs/design/` | Adatmodell + ERD, REST API szerződés, User Flow + Wireframe-ek (`#6`, `#7`) | ✅ Kész |
 
 ---
 
 ## Fejlesztési folyamat (Git Workflow)
 
-* Közvetlenül a `main` ágra pusholni **tilos** (kivétel az 1–4. hétben, ahol csak tervezési dokumentumok készülnek, alkalmazáskód az 5. héttől csak saját feature branch-ről kerülnek a repóba).
-* Minden feladat egy névre szóló GitHub Issue-ból indul, saját feature branchen (pl. `feature/6-utkozesvizsgalat`).
-* A munka befejezésekor **Pull Requestet** kell nyitni a `main` ág felé (`Closes #<issue-szám>` hivatkozással).
-* Merge előtt legalább egy másik csapattag **Code Review** jóváhagyása (`Approve`) kötelező.
+* Közvetlenül a `main` ágra pusholni **tilos** (kivétel az 1–4. hétben, ahol csak tervezési dokumentumok készülnek;
