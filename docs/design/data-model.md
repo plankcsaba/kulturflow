@@ -10,7 +10,7 @@ Ez a dokumentum rögzíti a **KultúrFlow** relációs (SQL) adatbázisának tá
 | Mező | Típus | Megszorítás | Leírás |
 | :--- | :--- | :--- | :--- |
 | `id` | `INT` | `PRIMARY KEY, AUTO_INCREMENT` | Egyedi felhasználói azonosító |
-| `username` | `VARCHAR(100)` | `NOT NULL, UNIQUE` | Bejelentkezési név |
+| `username` | `VARCHAR(120)` | `NOT NULL, UNIQUE` | Bejelentkezési név |
 | `password_hash` | `VARCHAR(255)` | `NOT NULL` | Titkosított jelszó |
 | `role` | `VARCHAR(20)` | `NOT NULL` | Szerepkör: `ADMIN` (zenekarvezető) vagy `USER` (tag/technikus) |
 
