@@ -1,0 +1,51 @@
+erDiagram
+    USERS ||--o{ EVENTS : "letrehoz"
+    VENUES ||--o{ EVENTS : "helyszine"
+    EVENTS ||--|{ EVENT_CONDITIONS : "tartalmaz"
+    EVENTS ||--o| TECHNICAL_RIDERS : "csatolva"
+
+    USERS {
+        int id PK
+        varchar username UK
+        varchar password_hash
+        varchar role
+    }
+
+    VENUES {
+        int id PK
+        varchar name
+        varchar city
+        varchar address
+    }
+
+    EVENTS {
+        int id PK
+        varchar title
+        varchar status
+        timestamp arrival_time
+        timestamp soundcheck_time
+        timestamp start_time
+        timestamp end_time
+        decimal fee
+        decimal travel_cost
+        int venue_id FK
+        int created_by FK
+    }
+
+    EVENT_CONDITIONS {
+        int id PK
+        int event_id FK
+        varchar description
+        boolean is_mandatory
+        boolean is_fulfilled
+    }
+
+    TECHNICAL_RIDERS {
+        int id PK
+        int event_id FK
+        varchar file_name
+        varchar content_type
+        bigint file_size_bytes
+        varchar storage_path
+        timestamp uploaded_at
+    }
