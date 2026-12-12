@@ -141,6 +141,6 @@ Csak `ADMIN` hívhatja. Mentés előtt lefut a helyszín- és zenekari idősáv-
 ### 3.4 `POST /api/events/{id}/rider` — Technikai rider feltöltése
 * **Formátum:** `multipart/form-data`, mező neve: `file`
 * **Engedélyezett típusok:** `.pdf`, `.docx`
-* **Maximális méret:** `20 MB` (`20 971 520` bájt)
+* **Maximális méret:** `25 MB` (`26 214 400` bájt)
 * **Sikeres válasz (`201 Created`):** Metaadatok (`id`, `fileName`, `fileSizeBytes`, `uploadedAt`).
 * **Hibaválasz (`400 Bad Request`):** Ha a fájl mérete meghaladja a 20 MB-ot, vagy nem támogatott a kiterjesztése.
