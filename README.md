@@ -52,6 +52,9 @@ A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`),
 | Konténerizáció (`Dockerfile`, `.dockerignore`, `Main.java`) | 6. hét | Plánk Csaba |
 | Konténerizáció (`docker-compose.yml`, `.env.example`) | 6. hét | Gyöngyösi Renáta |
 | Docker indítási útmutató és dokumentáció karbantartása (`README.md`) | 6. hét | Bartha Krisztián |
+| Egységtesztek: Ütközésvizsgálat (`BookingServiceTest`) | 7. hét | Plánk Csaba |
+| Egységtesztek: Feltételek és rider validáció (`ConditionAndRiderServiceTest`) | 7. hét | Gyöngyösi Renáta |
+| Egységtesztek: RBAC jogosultságkezelés és gázsi-szűrés (`AccessControlServiceTest`) | 7. hét | Bartha Krisztián |
 ---
 
 ## Repó felépítése
@@ -114,6 +117,14 @@ kulturflow/
 ├── docker-compose.yml
 ├── pom.xml
 └── README.md
+├── tests/
+│   └── unit/
+│       └── hu/
+│           └── kulturflow/
+│               └── service/
+│                   ├── AccessControlServiceTest.java
+│                   ├── BookingServiceTest.java
+│                   └── ConditionAndRiderServiceTest.java
 ```
 
 ---
@@ -127,8 +138,8 @@ kulturflow/
 | **3. hét** | `docs/architecture/` | 5 driver, C4 Context & Container, Sequence diagram, `ADR-001` (`#3`) | ✅ Kész |
 | **4. hét** | `docs/design/` | Adatmodell + ERD, REST API szerződés, User Flow + Wireframe-ek (`#6`, `#7`) | ✅ Kész |
 | **5. hét** | `pom.xml`, `src/main/java/hu/kulturflow/` | Üzleti logika: ütközésvizsgálat, feltételek/rider validáció, RBAC gázsi-szűrés (`#9`) | ✅ Kész |
-| **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás PostgreSQL adatbázissal (`#5`) | ✅ Kész|
-| **7. hét** | `tests/unit/` | Izolált JUnit 5 egységtesztek a kritikus üzleti logikához (`#8`) | ⏳ Következő |
+| **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás PostgreSQL adatbázissal (`#5`) | ✅ Kész |
+| **7. hét** | `tests/unit/` | Izolált JUnit 5 egységtesztek a kritikus üzleti logikához (`#8`) | ✅ Kész |
 
 ---
 
@@ -163,6 +174,7 @@ A projekt **Java 17** és **Apache Maven** környezetet használ. A forráskód 
 
 ```bash
 mvn clean compile
+mvn clean test
 ```
 
 ---
