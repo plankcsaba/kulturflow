@@ -51,12 +51,11 @@ A csapat az alábbi eszközöket használja a napi munka és a tervezés során:
 
 ## 4. Feladatkezelés (Kanban) és Definition of Done (DoD)
 
-A GitHub Project Board oszlopait folyamatosan naprakészen tartjuk:
+A GitHub Project Board három aktív oszlopát (`Backlog`, `In Progress`, `Done`) folyamatosan naprakészen tartjuk (a `Ready` és `In review` oszlopokat nem használjuk, a felülvizsgálat közvetlenül a Pull Requesteken zajlik):
 
-- **`Backlog`:** Előkészített, felelőssel (`Assignee`) és címkével (`Label`) ellátott feladatok.
-- **`In Progress`:** Az a feladat, amin a felelős éppen aktívan dolgozik a saját branchén.
-- **`Review`:** A feladat elkészült, Pull Request megnyitva, csapattársi jóváhagyásra vár.
-- **`Done`:** A PR jóváhagyva és bemergelve a `main` ágba.
+- **`Backlog`:** Előkészített, felelőssel (`Assignee`) és címkével (`Label`) ellátott, még el nem kezdett feladatok.
+- **`In Progress`:** Az a feladat, amin a felelős éppen aktívan dolgozik a saját branchén, illetve amelynek a Pull Requestje nyitva van.
+- **`Done`:** A PR jóváhagyva és bemergelve a `main` ágba, az Issue automatikusan lezárva.
 
 **Definition of Done (Mikor kész egy feladat?):**
 Egy Issue akkor tekinthető lezártnak, ha:
