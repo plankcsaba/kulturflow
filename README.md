@@ -49,7 +49,9 @@ A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`),
 | Üzleti logika: Domain modellek és kettős ütközésvizsgálat (`BookingService`) | 5. hét | Plánk Csaba |
 | Üzleti logika: Fellépési feltételek és rider validáció (`ConditionAndRiderService`) | 5. hét | Gyöngyösi Renáta |
 | Üzleti logika: RBAC jogosultságkezelés és gázsi-szűrés (`AccessControlService`, DTO-k) | 5. hét | Bartha Krisztián |
-
+| Konténerizáció (`Dockerfile`, `.dockerignore`, `Main.java`) | 6. hét | Plánk Csaba |
+| Konténerizáció (`docker-compose.yml`, `.env.example`) | 6. hét | Gyöngyösi Renáta |
+| Docker indítási útmutató és dokumentáció karbantartása (`README.md`) | 6. hét | Bartha Krisztián |
 ---
 
 ## Repó felépítése
@@ -82,6 +84,7 @@ kulturflow/
 │       └── java/
 │           └── hu/
 │               └── kulturflow/
+│                   ├── Main.java
 │                   ├── dto/
 │                   │   ├── EventAdminDto.java
 │                   │   └── EventPublicDto.java
@@ -104,7 +107,11 @@ kulturflow/
 │                       ├── AccessControlService.java
 │                       ├── BookingService.java
 │                       └── ConditionAndRiderService.java
+├── .dockerignore
+├── .env.example
 ├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
 ├── pom.xml
 └── README.md
 ```
@@ -120,10 +127,35 @@ kulturflow/
 | **3. hét** | `docs/architecture/` | 5 driver, C4 Context & Container, Sequence diagram, `ADR-001` (`#3`) | ✅ Kész |
 | **4. hét** | `docs/design/` | Adatmodell + ERD, REST API szerződés, User Flow + Wireframe-ek (`#6`, `#7`) | ✅ Kész |
 | **5. hét** | `pom.xml`, `src/main/java/hu/kulturflow/` | Üzleti logika: ütközésvizsgálat, feltételek/rider validáció, RBAC gázsi-szűrés (`#9`) | ✅ Kész |
-| **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás PostgreSQL adatbázissal (`#5`) | ⏳ Következő |
+| **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás PostgreSQL adatbázissal (`#5`) | ✅ Kész|
 | **7. hét** | `tests/unit/` | Izolált JUnit 5 egységtesztek a kritikus üzleti logikához (`#8`) | ⏳ Következő |
 
 ---
+
+## Telepítés és indítás (Docker Compose)
+
+1. **Klónozd a repót:**
+   ```bash
+   git clone [https://github.com/plankcsaba/kulturflow.git](https://github.com/plankcsaba/kulturflow.git)
+   cd kulturflow
+   ```
+
+2. **Készítsd el a lokális `.env` fájlt a sablonból:**
+   ```bash
+   cp .env.example .env
+   ```
+   *(Szükség esetén módosítsd az adatbázis hitelesítő adatait a `.env` fájlban.)*
+
+3. **Indítsd el a rendszert (alkalmazás + PostgreSQL adatbázis) egyetlen paranccsal:**
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. **Naplók ellenőrzése és leállítás:**
+   ```bash
+   docker compose logs app
+   docker compose down
+   ```
 
 ## Fordítás és ellenőrzés (Maven)
 
