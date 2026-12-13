@@ -24,8 +24,8 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 ## Alapfunkciók (MVP Scope)
 
 1. **RBAC Jogosultságkezelés és Pénzügyi Adatszűrés:** `ADMIN` (zenekarvezető / menedzser) és `USER` (zenekari tag / technikus) szerepkörök elkülönítése; a pénzügyi adatok (gázsi, útiköltség) szerveroldali elrejtése `USER` szerepkör elől (`403 Forbidden`).
-2. **Fellépésnaptár és Kettős Ütközésvizsgálat (Dupla foglalás tiltása):** Események rögzítése pontos idősávokkal (érkezés/beállás, soundcheck, koncertkezdés, befejezés) és státuszokkal (*Tervezett / Lekötött / Lemondva*), automatikus ütközésvizsgálattal — ugyanarra a helyszínre és átfedő idősávra nem rögzíthető újabb fellépés (`409 Conflict`).
-3. **Fellépési Feltételek és Technikai Rider Kezelés:** Kötelező helyszíni és technikai feltételek (PA/hangtechnika, színpadméret, áramellátás, parkolás, ellátás) rögzítése és ellenőrzése státuszváltáskor, valamint technikai riderek / stage planek (max. 20 MB `PDF`, `PNG`, `JPG/JPEG`) csatolása (`400 Bad Request` validációval).
+2. **Fellépésnaptár és Kettős Ütközésvizsgálat (Dupla foglalás tiltása):** Események rögzítése pontos idősávokkal (érkezés/beállás, soundcheck, koncertkezdés, befejezés) és státuszokkal (*Tervezett / Lekötött / Lemondva*), automatikus ütközésvizsgálattal — ugyanarra a helyszínre és átfedő idősávra, illetve zenekari idősáv-ütközés esetén nem rögzíthető újabb fellépés (`409 Conflict`).
+3. **Fellépési Feltételek és Technikai Rider Kezelés:** Kötelező helyszíni és technikai feltételek (PA/hangtechnika, színpadméret, áramellátás, parkolás, ellátás) rögzítése és ellenőrzése státuszváltáskor, valamint technikai riderek / stage planek (max. 20 MB `PDF`, `DOCX`, `PNG`, `JPG/JPEG`) csatolása (`400 Bad Request` validációval).
 
 ---
 
@@ -33,7 +33,7 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 
 * **Csapattagok:** Gyöngyösi Renáta, Plánk Csaba, Bartha Krisztián
 
-A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`), az üzleti logika implementálásában (`src/`), az izolált egységtesztek megírásában (`tests/unit/`) és a kölcsönös Code Review folyamatban.
+A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`), az üzleti logika implementálásában (`src/`), a konténerizációban (`Dockerfile`, `docker-compose.yml`), az izolált egységtesztek megírásában (`tests/unit/`) és a kölcsönös Code Review folyamatban.
 
 | Munkarész / Dokumentum | Fázis | Felelős(ök) |
 | :--- | :--- | :--- |
@@ -46,6 +46,9 @@ A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`),
 | Relációs adatmodell (`data-model.md`) és ERD (`.mmd`, `.png`) | 4. hét | Gyöngyösi Renáta |
 | REST API szerződés (`api-contract.md`) | 4. hét | Plánk Csaba |
 | UI/UX tervek (`ui-design.md`, User Flow és Wireframe képek) | 4. hét | Bartha Krisztián |
+| Üzleti logika: Domain modellek és kettős ütközésvizsgálat (`BookingService`) | 5. hét | Plánk Csaba |
+| Üzleti logika: Fellépési feltételek és rider validáció (`ConditionAndRiderService`) | 5. hét | Gyöngyösi Renáta |
+| Üzleti logika: RBAC jogosultságkezelés és gázsi-szűrés (`AccessControlService`, DTO-k) | 5. hét | Bartha Krisztián |
 
 ---
 
@@ -74,10 +77,41 @@ kulturflow/
 │       ├── ui-design.md
 │       ├── user-flow.mmd
 │       └── user-flow.png
+├── src/
+│   └── main/
+│       └── java/
+│           └── hu/
+│               └── kulturflow/
+│                   ├── dto/
+│                   │   ├── EventAdminDto.java
+│                   │   └── EventPublicDto.java
+│                   ├── exception/
+│                   │   ├── AccessDeniedException.java
+│                   │   ├── BookingConflictException.java
+│                   │   ├── InvalidRiderException.java
+│                   │   └── UnfulfilledConditionsException.java
+│                   ├── model/
+│                   │   ├── Event.java
+│                   │   ├── EventCondition.java
+│                   │   ├── EventStatus.java
+│                   │   ├── Role.java
+│                   │   ├── TechnicalRider.java
+│                   │   ├── User.java
+│                   │   └── Venue.java
+│                   ├── repository/
+│                   │   └── EventRepository.java
+│                   └── service/
+│                       ├── AccessControlService.java
+│                       ├── BookingService.java
+│                       └── ConditionAndRiderService.java
+├── .gitignore
+├── pom.xml
 └── README.md
 ```
 
-## Elkészült mérföldkövek
+---
+
+## Mérföldkövek
 
 | Fázis | Mappa / Fájl | Tartalom | Státusz |
 | :--- | :--- | :--- | :---: |
@@ -85,9 +119,25 @@ kulturflow/
 | **2. hét** | `docs/requirements.md` | `ADMIN`/`USER` szerepkörök, In/Out scope, FR-01–04, NFR-01–05, US-01–03 (`#2`) | ✅ Kész |
 | **3. hét** | `docs/architecture/` | 5 driver, C4 Context & Container, Sequence diagram, `ADR-001` (`#3`) | ✅ Kész |
 | **4. hét** | `docs/design/` | Adatmodell + ERD, REST API szerződés, User Flow + Wireframe-ek (`#6`, `#7`) | ✅ Kész |
+| **5. hét** | `pom.xml`, `src/main/java/hu/kulturflow/` | Üzleti logika: ütközésvizsgálat, feltételek/rider validáció, RBAC gázsi-szűrés (`#9`) | ✅ Kész |
+| **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás PostgreSQL adatbázissal (`#5`) | ⏳ Következő |
+| **7. hét** | `tests/unit/` | Izolált JUnit 5 egységtesztek a kritikus üzleti logikához (`#8`) | ⏳ Következő |
+
+---
+
+## Fordítás és ellenőrzés (Maven)
+
+A projekt **Java 17** és **Apache Maven** környezetet használ. A forráskód fordításának ellenőrzéséhez futtasd a gyökérkönyvtárban:
+
+```bash
+mvn clean compile
+```
 
 ---
 
 ## Fejlesztési folyamat (Git Workflow)
 
-* Közvetlenül a `main` ágra pusholni **tilos** (kivétel az 1–4. hétben, ahol csak tervezési dokumentumok készülnek;
+* Közvetlenül a `main` ágra pusholni **szigorúan tilos** — minden módosítás egy GitHub Issue-ból induló saját munkaágon (`docs/...`, `feature/...`, `test/...`, `fix/...`, `chore/...`) készül el.
+* Elkészülés után Pull Requestet nyitunk a `main` ágra a lezárandó feladat hivatkozásával (`Closes #<issue-szám>`).
+* Saját Pull Requestet senki nem fogadhat el egyedül: a beolvasztáshoz (`Merge`) **legalább egy másik csapattag** jóváhagyása (`Approve`) szükséges.
+* Érzékeny adatokat tartalmazó lokális `.env` fájlokat tilos feltölteni (a `.gitignore` kizárja őket).
