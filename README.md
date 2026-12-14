@@ -1,6 +1,6 @@
 # KultúrFlow — Zenekari Fellépés- és Eseménynaptár Rendszer
 
-A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapatprojektje (1–7. heti mérföldkövek, leadás határideje: december 19.). Célja, hogy egy zenekar tagjai, technikusai és menedzsmentje számára egyetlen zárt, szerepkör-alapú felületen biztosítsa a fellépések időpontjainak, helyszíneinek és technikai feltételeinek kezelését, miközben automatikusan megakadályozza a dupla foglalásokat és elválasztja a pénzügyi adatokat a szakmai információktól.
+A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapatprojektje (1–8. heti mérföldkövek, leadás határideje: december 19.). Célja, hogy egy zenekar tagjai, technikusai és menedzsmentje számára egyetlen zárt, szerepkör-alapú felületen biztosítsa a fellépések időpontjainak, helyszíneinek és technikai feltételeinek kezelését, miközben automatikusan megakadályozza a dupla foglalásokat és elválasztja a pénzügyi adatokat a szakmai információktól.
 
 ---
 
@@ -26,6 +26,7 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 1. **RBAC Jogosultságkezelés és Pénzügyi Adatszűrés:** `ADMIN` (zenekarvezető / menedzser) és `USER` (zenekari tag / technikus) szerepkörök elkülönítése; a pénzügyi adatok (gázsi, útiköltség) szerveroldali elrejtése `USER` szerepkör elől (`403 Forbidden`).
 2. **Fellépésnaptár és Kettős Ütközésvizsgálat (Dupla foglalás tiltása):** Események rögzítése pontos idősávokkal (érkezés/beállás, soundcheck, koncertkezdés, befejezés) és státuszokkal (*Tervezett / Lekötött / Lemondva*), automatikus ütközésvizsgálattal — ugyanarra a helyszínre és átfedő idősávra, illetve zenekari idősáv-ütközés esetén nem rögzíthető újabb fellépés (`409 Conflict`).
 3. **Fellépési Feltételek és Technikai Rider Kezelés:** Kötelező helyszíni és technikai feltételek (PA/hangtechnika, színpadméret, áramellátás, parkolás, ellátás) rögzítése és ellenőrzése státuszváltáskor, valamint technikai riderek / stage planek (max. 20 MB `PDF`, `DOCX`, `PNG`, `JPG/JPEG`) csatolása (`400 Bad Request` validációval).
+4. **Konténerizált Webes Felület (`http://localhost:8080`):** Beépített Java HTTP szerveren keresztül elérhető, szerepkörváltóval ellátott böngészős felület (`WF-01`–`WF-03`), amely élőben demonstrálja az ütközésvizsgálatot, a feltételkezelést és a pénzügyi adatok szűrését.
 
 ---
 
@@ -33,7 +34,7 @@ A **KultúrFlow** a *Rendszerfejlesztés technológiája* kurzus féléves csapa
 
 * **Csapattagok:** Gyöngyösi Renáta, Plánk Csaba, Bartha Krisztián
 
-A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`), az üzleti logika implementálásában (`src/`), a konténerizációban (`Dockerfile`, `docker-compose.yml`), az izolált egységtesztek megírásában (`tests/unit/`) és a kölcsönös Code Review folyamatban.
+A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`), az üzleti logika és a webes réteg implementálásában (`src/`), a konténerizációban (`Dockerfile`, `docker-compose.yml`), az izolált egységtesztek megírásában (`tests/unit/`) és a kölcsönös Code Review folyamatban.
 
 | Munkarész / Dokumentum | Fázis | Felelős(ök) |
 | :--- | :--- | :--- |
@@ -55,6 +56,9 @@ A csapattagok közösen vesznek részt a tervezési dokumentációban (`docs/`),
 | Egységtesztek: Ütközésvizsgálat (`BookingServiceTest`) | 7. hét | Plánk Csaba |
 | Egységtesztek: Feltételek és rider validáció (`ConditionAndRiderServiceTest`) | 7. hét | Gyöngyösi Renáta |
 | Egységtesztek: RBAC jogosultságkezelés és gázsi-szűrés (`AccessControlServiceTest`) | 7. hét | Bartha Krisztián |
+| Beépített HTTP szerver és REST végpontok (`KulturFlowWebServer`, `Main.java`) | 8. hét | Plánk Csaba |
+| Docker portnyitás (`8080`) és specifikáció/repó javítások | 8. hét | Gyöngyösi Renáta |
+| Webes felület (`index.html`) és `README.md` véglegesítése | 8. hét | Bartha Krisztián |
 
 ---
 
@@ -85,32 +89,37 @@ kulturflow/
 │       └── user-flow.png
 ├── src/
 │   └── main/
-│       └── java/
-│           └── hu/
-│               └── kulturflow/
-│                   ├── Main.java
-│                   ├── dto/
-│                   │   ├── EventAdminDto.java
-│                   │   └── EventPublicDto.java
-│                   ├── exception/
-│                   │   ├── AccessDeniedException.java
-│                   │   ├── BookingConflictException.java
-│                   │   ├── InvalidRiderException.java
-│                   │   └── UnfulfilledConditionsException.java
-│                   ├── model/
-│                   │   ├── Event.java
-│                   │   ├── EventCondition.java
-│                   │   ├── EventStatus.java
-│                   │   ├── Role.java
-│                   │   ├── TechnicalRider.java
-│                   │   ├── User.java
-│                   │   └── Venue.java
-│                   ├── repository/
-│                   │   └── EventRepository.java
-│                   └── service/
-│                       ├── AccessControlService.java
-│                       ├── BookingService.java
-│                       └── ConditionAndRiderService.java
+│       ├── java/
+│       │   └── hu/
+│       │       └── kulturflow/
+│       │           ├── Main.java
+│       │           ├── dto/
+│       │           │   ├── EventAdminDto.java
+│       │           │   └── EventPublicDto.java
+│       │           ├── exception/
+│       │           │   ├── AccessDeniedException.java
+│       │           │   ├── BookingConflictException.java
+│       │           │   ├── InvalidRiderException.java
+│       │           │   └── UnfulfilledConditionsException.java
+│       │           ├── model/
+│       │           │   ├── Event.java
+│       │           │   ├── EventCondition.java
+│       │           │   ├── EventStatus.java
+│       │           │   ├── Role.java
+│       │           │   ├── TechnicalRider.java
+│       │           │   ├── User.java
+│       │           │   └── Venue.java
+│       │           ├── repository/
+│       │           │   └── EventRepository.java
+│       │           ├── service/
+│       │           │   ├── AccessControlService.java
+│       │           │   ├── BookingService.java
+│       │           │   └── ConditionAndRiderService.java
+│       │           └── web/
+│       │               └── KulturFlowWebServer.java
+│       └── resources/
+│           └── static/
+│               └── index.html
 ├── .dockerignore
 ├── .env.example
 ├── .gitignore
@@ -141,10 +150,13 @@ kulturflow/
 | **5. hét** | `pom.xml`, `src/main/java/hu/kulturflow/` | Üzleti logika: ütközésvizsgálat, feltételek/rider validáció, RBAC gázsi-szűrés (`#9`) | ✅ Kész |
 | **6. hét** | `Dockerfile`, `docker-compose.yml`, `.env.example` | Egyparancsos konténerizált indítás PostgreSQL adatbázissal (`#5`) | ✅ Kész |
 | **7. hét** | `tests/unit/` | Izolált JUnit 5 egységtesztek a kritikus üzleti logikához (`#8`) | ✅ Kész |
+| **8. hét** | `src/main/java/hu/kulturflow/web/`, `src/main/resources/static/` | Konténeren belüli HTTP szerver és webes felület (`http://localhost:8080`) | ✅ Kész |
 
 ---
 
 ## Telepítés és indítás (Docker Compose)
+
+> **Előfeltétel:** Futtatás előtt indítsd el a **Docker Desktop** alkalmazást (vagy Linuxon a Docker szolgáltatást).
 
 1. **Klónozd a repót:**
    ```bash
@@ -156,14 +168,18 @@ kulturflow/
    ```bash
    cp .env.example .env
    ```
-   *(Szükség esetén módosítsd az adatbázis hitelesítő adatait a `.env` fájlban.)*
+   *(Windows PowerShell alatt: `copy .env.example .env` — szükség esetén módosítsd az adatbázis hitelesítő adatait a `.env` fájlban.)*
 
-3. **Indítsd el a rendszert (alkalmazás + PostgreSQL adatbázis) egyetlen paranccsal:**
+3. **Indítsd el a rendszert (webes felület + backend alkalmazás + PostgreSQL adatbázis) egyetlen paranccsal:**
    ```bash
    docker compose up -d --build
    ```
 
-4. **Naplók ellenőrzése és leállítás:**
+4. **Nyisd meg a webes felületet a böngészőben:**
+   * **Elérés:** `http://localhost:8080`
+   * A jobb felső sarokban válthatsz az **`ADMIN`** (zenekarvezető — teljes hozzáférés, gázsi és útiköltség látható) és a **`USER`** (zenekari tag / technikus — pénzügyi adatok rejtve, csak olvasás) szerepkörök között.
+
+5. **Naplók ellenőrzése és leállítás:**
    ```bash
    docker compose logs app
    docker compose down
@@ -171,7 +187,7 @@ kulturflow/
 
 ## Fordítás és ellenőrzés (Maven)
 
-A projekt **Java 17** és **Apache Maven** környezetet használ. A forráskód fordításának ellenőrzéséhez futtasd a gyökérkönyvtárban:
+A projekt **Java 17** és **Apache Maven** környezetet használ. A forráskód fordításának és a 15 izolált egységtesztnek az ellenőrzéséhez futtasd a gyökérkönyvtárban:
 
 ```bash
 mvn clean compile
