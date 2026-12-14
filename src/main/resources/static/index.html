@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KultúrFlow — Zenekari Fellépés- és Eseménynaptár</title>
+    <style>
+        :root {
+            --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8;
+            --primary: #3b82f6; --green: #10b981; --yellow: #f59e0b; --gray: #64748b; --red: #ef4444;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); }
+        header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 24px;
+            display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+        .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
+        .brand span { color: var(--primary); }
+        .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        select, input, button { background: #0f172a; color: var(--text); border: 1px solid var(--border);
+            border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; }
+        button { cursor: pointer; font-weight: 600; }
+        button.primary { background: var(--primary); border-color: var(--primary); }
+        button.success { background: var(--green); border-color: var(--green); color: #052e16; }
+        button.danger { background: transparent; border-color: var(--red); color: #fca5a5; }
+        .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+        .role-ADMIN { background: #1d4ed8; }
+        .role-USER { background: #475569; }
+        .st-LEKOTOTT { background: rgba(16,185,129,.2); color: #6ee7b7; border: 1px solid var(--green); }
+        .st-TERVEZETT { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid var(--yellow); }
+        .st-LEMONDVA { background: rgba(100,116,139,.2); color: #cbd5e1; border: 1px solid var(--gray); }
+        main { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
+        .filters { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+        .chip { background: var(--card); border: 1px solid var(--border); }
+        .chip.active { border-color: var(--primary); background: rgba(59,130,246,.2); }
+        .grid { display: grid; gap: 16px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .meta { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+        .timeline { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; padding: 10px;
+            background: #0f172a; border-radius: 8px; font-size: 0.85rem; }
+        .finance { background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.4);
+            padding: 8px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 12px; }
+        .hidden-finance { color: var(--muted); font-style: italic; font-size: 0.82rem; margin-bottom: 12px; }
+        .alert { padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; display: none; }
+        .alert.err { background: rgba(239,68,68,.18); border: 1px solid var(--red); color: #fecaca; }
+        .alert.warn { background: rgba(245,158,11,.18); border: 1px solid var(--yellow); color: #fde68a; }
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none;
+            align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+        .modal { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            max-width: 560px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+        .form-grid .full { grid-column: 1 / -1; }
+        label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+        .form-grid input, .form-grid select { width: 100%; }
+        .cond-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }</style>
+</head>
+<body>
+<header>
+    <div class="brand">Kultúr<span>Flow</span> — Zenekari Eseménynaptár</div>
+    <div class="controls">
+        <span id="roleBadge" class="badge role-ADMIN">ADMIN (Zenekarvezető)</span>
+        <select id="roleSelect" onchange="switchRole()">
+            <option value="ADMIN">Szerepkör: ADMIN (Zenekarvezető)</option>
+            <option value="USER">Szerepkör: USER (Zenekari tag / Technikus)</option>
+        </select>
+        <button id="newEventBtn" class="primary" onclick="openNewModal()">+ Új fellépés</button>
+    </div>
+</header>
+
+<main>
+    <div class="filters">
+        <button class="chip active" onclick="setFilter('ALL', this)">Összes</button>
+        <button class="chip" onclick="setFilter('TERVEZETT', this)">Tervezett</button>
+        <button class="chip" onclick="setFilter('LEKOTOTT', this)">Lekötött</button>
+        <button class="chip" onclick="setFilter('LEMONDVA', this)">Lemondva</button>
+    </div>
+    <div id="eventsList" class="grid"></div>
+</main>
+
+<!-- WF-02: Új fellépés modális ablak -->
+<div id="newModal" class="modal-bg">
+    <div class="modal">
+        <h3>Új fellépés rögzítése (WF-02)</h3>
+        <div id="newAlert" class="alert err"></div>
+        <div class="form-grid">
+            <div class="full"><label>Rendezvény címe</label><input id="fTitle" value="Mátészalkai Fesztivál Koncert" /></div>
+            <div class="full"><label>Helyszín</label><select id="fVenue"></select></div>
+            <div><label>Érkezés / Beállás</label><input id="fArrival" type="datetime-local" value="2026-12-18T17:30" /></div>
+            <div><label>Soundcheck</label><input id="fSound" type="datetime-local" value="2026-12-18T18:15" /></div>
+            <div><label>Koncert kezdés</label><input id="fStart" type="datetime-local" value="2026-12-18T20:00" /></div>
+            <div><label>Várható befezés</label><input id="fEnd" type="datetime-local" value="2026-12-18T22:00" /></div>
+            <div><label>Gázsi (HUF)</label><input id="fFee" type="number" value="380000" /></div>
+            <div><label>Útiköltség (HUF)</label><input id="fTravel" type="number" value="40000" /></div>
+            <div class="full"><label>Kötelező technikai feltétel</label><input id="fCond" value="Hangtechnika (PA) biztosítva" /></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button onclick="closeModals()">Mégse</button>
+            <button class="primary" onclick="submitEvent()">Mentés Tervezettként</button>
+        </div>
+    </div>
+</div>
+
+<!-- WF-03: Részletek, feltételek és rider -->
+<div id="detailModal" class="modal-bg">
+    <div class="modal">
+        <h3 id="dTitle"></h3>
+        <p id="dMeta" class="meta"></p>
+        <div id="detailAlert" class="alert warn"></div>
+
+        <h4>Fellépési feltételek</h4>
+        <div id="dConditions"></div>
+
+        <div id="adminActions" style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="success" onclick="changeStatus('LEKOTOTT')">Állapot váltása: LEKÖTÖTT</button>
+            <button class="danger" onclick="changeStatus('LEMONDVA')">Lemondás (LEMONDVA)</button>
+        </div>
+
+        <h4 style="margin-top:18px;">Technikai rider (max. 20 MB — PDF, DOCX, PNG, JPG)</h4>
+        <p id="dRiderInfo" class="meta"></p>
+        <div id="riderUploadBox" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <input id="rFile" type="file" onchange="uploadRider()" />
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+            <button onclick="closeModals()">Bezárás</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let role = 'ADMIN';
+    let filter = 'ALL';
+    let cachedEvents = [];
+    let selectedEventId = null;
+
+    async function init(){
+        const vRes = await fetch('/api/venues');
+        const venues = await vRes.json();
+        document.getElementById('fVenue').innerHTML = venues.map(v =>
+            `<option value="${v.id}">${v.city} — ${v.name}</option>`).join('');
+        await loadEvents();
+    }
+
+    async function switchRole(){
+        role = document.getElementById('roleSelect').value;
+        const badge = document.getElementById('roleBadge');
+        badge.className = 'badge role-' + role;
+        badge.textContent = role === 'ADMIN' ? 'ADMIN (Zenekarvezető)' : 'USER (Zenekari tag / Technikus)';
+        document.getElementById('newEventBtn').style.display = role === 'ADMIN' ? 'inline-block' : 'none';
+        await loadEvents();
+    }
+
+    function setFilter(val, btn){
+        filter = val;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderEvents();
+    }
+
+    async function loadEvents(){
+        const res = await fetch('/api/events', { headers: { 'X-User-Role': role } });
+        cachedEvents = await res.json();
+        renderEvents();
+        if (selectedEventId) renderDetail(selectedEventId);
+    }
+
+    function fmt(dt){ return dt ? dt.replace('T', ' ').slice(0, 16) : '-'; }
+
+    function renderEvents(){
+        const list = cachedEvents.filter(e => filter === 'ALL' || e.status === filter);
+        document.getElementById('eventsList').innerHTML = list.map(e => {
+            const hasFinance = e.fee !== undefined;
+            const financeHtml = hasFinance
+                ? `<div class="finance">💰 <strong>Gázsi:</strong> ${Number(e.fee).toLocaleString('hu-HU')} Ft &nbsp;|&nbsp; <strong>Útiköltség:</strong> ${Number(e.travelCost).toLocaleString('hu-HU')} Ft</div>`
+                : `<div class="hidden-finance">🔒 Pénzügyi adatok (gázsi, útiköltség) szerveroldalon szűrve (EventPublicDto).</div>`;
+            return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <strong style="font-size:1.08rem;">${e.title}</strong>
+              <div class="meta">📍 ${e.city} — ${e.venueName}</div>
+            </div>
+            <span class="badge st-${e.status}">${e.status}</span>
+          </div>
+          <div class="timeline">
+            <span>🚚 <strong>Érkezés:</strong> ${fmt(e.arrivalTime)}</span>
+            <span>🎚️ <strong>Soundcheck:</strong> ${fmt(e.soundcheckTime)}</span>
+            <span>🎸 <strong>Koncert:</strong> ${fmt(e.startTime)} – ${fmt(e.endTime).slice(11)}</span>
+          </div>
+          ${financeHtml}
+          <button onclick="openDetail(${e.id})">Részletek, feltételek és rider (${e.conditions.length})</button>
+        </div>`;
+        }).join('');
+    }
+
+    function openNewModal(){
+        document.getElementById('newAlert').style.display = 'none';
+        document.getElementById('newModal').style.display = 'flex';
+    }
+
+    async function submitEvent(){
+        const payload = {
+            title: document.getElementById('fTitle').value,
+            venueId: document.getElementById('fVenue').value,
+            arrivalTime: document.getElementById('fArrival').value,
+            soundcheckTime: document.getElementById('fSound').value,
+            startTime: document.getElementById('fStart').value,
+            endTime: document.getElementById('fEnd').value,
+            fee: document.getElementById('fFee').value,
+            travelCost: document.getElementById('fTravel').value,
+            mandatoryCondition: document.getElementById('fCond').value
+        };
+        const res = await fetch('/api/events', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-User-Role': role },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            const box = document.getElementById('newAlert');
+            box.textContent = `HTTP ${res.status} (${data.error}): ${data.message}`;
+            box.style.display = 'block';
+            return;
+        }
+        closeModals();
+        await loadEvents();
+    }
+
+    function openDetail(id){
+        selectedEventId = id;
+        document.getElementById('detailAlert').style.display = 'none';
+        renderDetail(id);
+        document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    function renderDetail(id){
+        const e = cachedEvents.find(x => x.id === id);
+        if (!e) return;
+        document.getElementById('dTitle').textContent = `${e.title} [${e.status}]`;
+        document.getElementById('dMeta').textContent = `${e.city} — ${e.venueName} | ${fmt(e.startTime)}`;
+        document.getElementById('adminActions').style.display = role === 'ADMIN' ? 'flex' : 'none';
+        document.getElementById('riderUploadBox').style.display = role === 'ADMIN' ? 'flex' : 'none';
+
+        document.getElementById('dConditions').innerHTML = e.conditions.length
+            ? e.conditions.map(c => `
+          <div class="cond-row">
+            <input type="checkbox" ${c.fulfilled ? 'checked' : ''} ${role !== 'ADMIN' ? 'disabled' : ''}
+                   onchange="toggleCond(${e.id}, ${c.id})" />
+            <span>${c.description} ${c.mandatory ? '<strong>(Kötelező)</strong>' : '(Opcionális)'}</span>
+          </div>`).join('')
+            : '<p class="meta">Nincs rögzített feltétel.</p>';
+
+        document.getElementById('dRiderInfo').textContent = e.rider
+            ? `Csatolt fájl: ${e.rider.fileName} (${(e.rider.fileSizeBytes / 1024 / 1024).toFixed(2)} MB)`
+            : 'Még nincs feltöltött technikai rider.';
+    }
+
+    async function toggleCond(eventId, condId){
+        await fetch(`/api/events/${eventId}/conditions/${condId}`, {
+            method: 'PATCH', headers: { 'X-User-Role': role }
+        });
+        await loadEvents();
+    }
+
+    async function changeStatus(status){
+        const res = await fetch(`/api/events/${selectedEventId}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'X-User-Role': role },
+            body: JSON.stringify({ status })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            const box = document.getElementById('detailAlert');
+            box.textContent = `HTTP ${res.status} (${data.error}): ${data.message}`;
+            box.style.display = 'block';
+            return;
+        }
+        document.getElementById('detailAlert').style.display = 'none';
+        await loadEvents();
+    }
+
+    async function uploadRider(){
+        const input = document.getElementById('rFile');
+        if (!input.files.length) return;
+        const f = input.files[0];
+        const res = await fetch(`/api/events/${selectedEventId}/rider`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-User-Role': role },
+            body: JSON.stringify({ fileName: f.name, contentType: f.type || 'application/octet-stream', fileSizeBytes: f.size })
+        });
+        const data = await res.json();
+        input.value = '';
+        if (!res.ok) {
+            const box = document.getElementById('detailAlert');
+            box.textContent = `HTTP ${res.status} (${data.error}): ${data.message}`;
+            box.style.display = 'block';
+            return;
+        }
+        document.getElementById('detailAlert').style.display = 'none';
+        await loadEvents();
+    }
+
+    function closeModals(){
+        selectedEventId = null;
+        document.getElementById('newModal').style.display = 'none';
+        document.getElementById('detailModal').style.display = 'none';
+    }
+
+    init();</script>
+</body>
+</html>
