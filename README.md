@@ -148,4 +148,41 @@ kulturflow/
 
 1. **Klónozd a repót:**
    ```bash
-   git clone [https://github.com/plank](https://github.com/plank)
+   git clone [https://github.com/plankcsaba/kulturflow.git](https://github.com/plankcsaba/kulturflow.git)
+   cd kulturflow
+   ```
+
+2. **Készítsd el a lokális `.env` fájlt a sablonból:**
+   ```bash
+   cp .env.example .env
+   ```
+   *(Szükség esetén módosítsd az adatbázis hitelesítő adatait a `.env` fájlban.)*
+
+3. **Indítsd el a rendszert (alkalmazás + PostgreSQL adatbázis) egyetlen paranccsal:**
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. **Naplók ellenőrzése és leállítás:**
+   ```bash
+   docker compose logs app
+   docker compose down
+   ```
+
+## Fordítás és ellenőrzés (Maven)
+
+A projekt **Java 17** és **Apache Maven** környezetet használ. A forráskód fordításának ellenőrzéséhez futtasd a gyökérkönyvtárban:
+
+```bash
+mvn clean compile
+mvn clean test
+```
+
+---
+
+## Fejlesztési folyamat (Git Workflow)
+
+* Közvetlenül a `main` ágra pusholni **szigorúan tilos** — minden módosítás egy GitHub Issue-ból induló saját munkaágon (`docs/...`, `feature/...`, `test/...`, `fix/...`, `chore/...`) készül el.
+* Elkészülés után Pull Requestet nyitunk a `main` ágra a lezárandó feladat hivatkozásával (`Closes #<issue-szám>`).
+* Saját Pull Requestet senki nem fogadhat el egyedül: a beolvasztáshoz (`Merge`) **legalább egy másik csapattag** jóváhagyása (`Approve`) szükséges.
+* Érzékeny adatokat tartalmazó lokális `.env` fájlokat tilos feltölteni (a `.gitignore` kizárja őket).
